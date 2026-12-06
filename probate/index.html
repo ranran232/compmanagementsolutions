@@ -123,7 +123,6 @@
     .wrap {
       max-width: 1180px;
       margin: 0 auto;
-      padding: 0 28px;
     }
 
     @media (max-width: 640px) {
@@ -163,7 +162,7 @@
       justify-content: space-between;
       gap: 20px;
       padding: 14px 26px;
-      border-radius: 999px;
+      border-radius: 20px;
       background: transparent;
       border: 1px solid transparent;
       box-shadow: none;
@@ -490,6 +489,7 @@
       position: relative;
       color: var(--navy-ink);
       overflow: hidden;
+      height: 100vh;
     }
 
     .hero-photo {
@@ -1863,6 +1863,152 @@
         display: none;
       }
     }
+
+
+
+
+/* SERVICES ACCORDION */
+
+.services-accordion {
+  width: 100%;
+  border-top: 1px solid rgba(30, 30, 30, 0.22);
+}
+
+.service-category {
+  border-bottom: 1px solid rgba(30, 30, 30, 0.22);
+}
+
+.service-category summary {
+  display: grid;
+  grid-template-columns: 35px 1fr 24px;
+  align-items: center;
+  gap: 0;
+  padding: 32px 0;
+  cursor: pointer;
+  list-style: none;
+}
+
+.service-category summary::-webkit-details-marker {
+  display: none;
+}
+
+.category-number {
+  align-self: start;
+  padding-top: 10px;
+  font-family: var(--font-sans, sans-serif);
+  font-size: 10px;
+  color: var(--muted, #777);
+}
+
+.service-category summary h3 {
+  margin: 0;
+  font-family: var(--font-serif, Georgia, serif);
+  font-size: clamp(27px, 3.5vw, 30px);
+  font-weight: 400;
+  line-height: 1.15;
+  letter-spacing: -0.04em;
+}
+
+.category-toggle {
+  width: 20px;
+  height: 20px;
+  position: relative;
+  justify-self: end;
+}
+
+.category-toggle::before,
+.category-toggle::after {
+  content: "";
+  position: absolute;
+  background: currentColor;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.category-toggle::before {
+  width: 14px;
+  height: 1.5px;
+}
+
+.category-toggle::after {
+  width: 1.5px;
+  height: 14px;
+  transition: transform 0.25s ease;
+}
+
+.service-category[open] .category-toggle::after {
+  transform: translate(-50%, -50%) rotate(90deg);
+}
+
+.category-content {
+  padding: 0 24px 32px 35px;
+  animation: categoryReveal 0.3s ease;
+}
+
+.category-service-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 32px;
+  row-gap: 18px;
+}
+
+.category-service {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  font-family: var(--font-sans, sans-serif);
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--text, #333);
+}
+
+.category-service .i {
+  width: 17px;
+  height: 17px;
+  flex-shrink: 0;
+  margin-top: 2px;
+  stroke: currentColor;
+  opacity: 0.7;
+}
+
+@keyframes categoryReveal {
+  from {
+    opacity: 0;
+    transform: translateY(-5px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* MOBILE */
+
+@media (max-width: 640px) {
+  .service-category summary {
+    grid-template-columns: 28px 1fr 22px;
+    padding: 25px 0;
+  }
+
+  .service-category summary h3 {
+    font-size: 20px;
+  }
+
+  .category-content {
+    padding: 0 0 25px 28px;
+  }
+
+  .category-service-grid {
+    grid-template-columns: 1fr;
+    row-gap: 14px;
+  }
+
+  .category-service {
+    font-size: 13px;
+  }
+}
+
   </style>
 </head>
 
@@ -2087,92 +2233,180 @@
       />
     </div>
 
-    <div class="check-grid">
-      <div class="check-item reveal">
-        <div class="check-ico"><svg class="i" viewBox="0 0 24 24"><use href="#i-search" /></svg></div>
-        <h3>Property inspections and condition assessments</h3>
-      </div>
-      <div class="check-item reveal">
-        <div class="check-ico"><svg class="i" viewBox="0 0 24 24"><use href="#i-trash" /></svg></div>
-        <h3>Property clean-outs and debris removal</h3>
-      </div>
-      <div class="check-item reveal">
-        <div class="check-ico"><svg class="i" viewBox="0 0 24 24"><use href="#i-box" /></svg></div>
-        <h3>Removal of unwanted furniture and personal property</h3>
-      </div>
-      <div class="check-item reveal">
-        <div class="check-ico"><svg class="i" viewBox="0 0 24 24"><use href="#i-tag" /></svg></div>
-        <h3>Estate-sale coordination</h3>
-      </div>
-      <div class="check-item reveal">
-        <div class="check-ico"><svg class="i" viewBox="0 0 24 24"><use href="#i-heart" /></svg></div>
-        <h3>Donation and disposal coordination</h3>
-      </div>
-      <div class="check-item reveal">
-        <div class="check-ico"><svg class="i" viewBox="0 0 24 24"><use href="#i-sparkle" /></svg></div>
-        <h3>Cleaning services</h3>
-      </div>
-      <div class="check-item reveal">
-        <div class="check-ico"><svg class="i" viewBox="0 0 24 24"><use href="#i-leaf" /></svg></div>
-        <h3>Lawn care and exterior maintenance</h3>
-      </div>
-      <div class="check-item reveal">
-        <div class="check-ico"><svg class="i" viewBox="0 0 24 24"><use href="#i-snow" /></svg></div>
-        <h3>Snow removal</h3>
-      </div>
-      <div class="check-item reveal">
-        <div class="check-ico"><svg class="i" viewBox="0 0 24 24"><use href="#i-wrench" /></svg></div>
-        <h3>Minor repairs and maintenance</h3>
-      </div>
-      <div class="check-item reveal">
-        <div class="check-ico"><svg class="i" viewBox="0 0 24 24"><use href="#i-users" /></svg></div>
-        <h3>Contractor coordination</h3>
-      </div>
-      <div class="check-item reveal">
-        <div class="check-ico"><svg class="i" viewBox="0 0 24 24"><use href="#i-lock" /></svg></div>
-        <h3>Lock changes and property security</h3>
-      </div>
-      <div class="check-item reveal">
-        <div class="check-ico"><svg class="i" viewBox="0 0 24 24"><use href="#i-eye" /></svg></div>
-        <h3>Vacant-property monitoring</h3>
-      </div>
-      <div class="check-item reveal">
-        <div class="check-ico"><svg class="i" viewBox="0 0 24 24"><use href="#i-zap" /></svg></div>
-        <h3>Utility coordination</h3>
-      </div>
-      <div class="check-item reveal">
-        <div class="check-ico"><svg class="i" viewBox="0 0 24 24"><use href="#i-filecheck" /></svg></div>
-        <h3>City rental registration and property-compliance coordination</h3>
-      </div>
-      <div class="check-item reveal">
-        <div class="check-ico"><svg class="i" viewBox="0 0 24 24"><use href="#i-shield" /></svg></div>
-        <h3>Property preservation and winterization</h3>
-      </div>
-      <div class="check-item reveal">
-        <div class="check-ico"><svg class="i" viewBox="0 0 24 24"><use href="#i-chart" /></svg></div>
-        <h3>Market-value analysis</h3>
-      </div>
-      <div class="check-item reveal">
-        <div class="check-ico"><svg class="i" viewBox="0 0 24 24"><use href="#i-home" /></svg></div>
-        <h3>Preparation for sale</h3>
-      </div>
-      <div class="check-item reveal">
-        <div class="check-ico"><svg class="i" viewBox="0 0 24 24"><use href="#i-flag" /></svg></div>
-        <h3>Real estate listing and marketing</h3>
-      </div>
-      <div class="check-item reveal">
-        <div class="check-ico"><svg class="i" viewBox="0 0 24 24"><use href="#i-circlecheck" /></svg></div>
-        <h3>As-is sale options</h3>
-      </div>
-      <div class="check-item reveal">
-        <div class="check-ico"><svg class="i" viewBox="0 0 24 24"><use href="#i-key" /></svg></div>
-        <h3>Rental preparation</h3>
-      </div>
-      <div class="check-item wide reveal">
-        <div class="check-ico"><svg class="i" viewBox="0 0 24 24"><use href="#i-building" /></svg></div>
-        <h3>Leasing and ongoing property management</h3>
+   
+<div class="services-accordion">
+
+  <!-- 01: Property Care -->
+  <details class="service-category">
+    <summary>
+      <span class="category-number">01</span>
+      <h3>Property Care & Maintenance</h3>
+      <span class="category-toggle"></span>
+    </summary>
+
+    <div class="category-content">
+      <div class="category-service-grid">
+
+        <div class="category-service">
+          <svg class="i" viewBox="0 0 24 24"><use href="#i-search" /></svg>
+          <span>Property inspections and condition assessments</span>
+        </div>
+
+        <div class="category-service">
+          <svg class="i" viewBox="0 0 24 24"><use href="#i-trash" /></svg>
+          <span>Property clean-outs and debris removal</span>
+        </div>
+
+        <div class="category-service">
+          <svg class="i" viewBox="0 0 24 24"><use href="#i-box" /></svg>
+          <span>Removal of unwanted furniture and personal property</span>
+        </div>
+
+        <div class="category-service">
+          <svg class="i" viewBox="0 0 24 24"><use href="#i-sparkle" /></svg>
+          <span>Cleaning services</span>
+        </div>
+
+        <div class="category-service">
+          <svg class="i" viewBox="0 0 24 24"><use href="#i-leaf" /></svg>
+          <span>Lawn care and exterior maintenance</span>
+        </div>
+
+        <div class="category-service">
+          <svg class="i" viewBox="0 0 24 24"><use href="#i-snow" /></svg>
+          <span>Snow removal</span>
+        </div>
+
+        <div class="category-service">
+          <svg class="i" viewBox="0 0 24 24"><use href="#i-wrench" /></svg>
+          <span>Minor repairs and maintenance</span>
+        </div>
+
+        <div class="category-service">
+          <svg class="i" viewBox="0 0 24 24"><use href="#i-lock" /></svg>
+          <span>Lock changes and property security</span>
+        </div>
+
+        <div class="category-service">
+          <svg class="i" viewBox="0 0 24 24"><use href="#i-eye" /></svg>
+          <span>Vacant-property monitoring</span>
+        </div>
+
+        <div class="category-service">
+          <svg class="i" viewBox="0 0 24 24"><use href="#i-zap" /></svg>
+          <span>Utility coordination</span>
+        </div>
+
+        <div class="category-service">
+          <svg class="i" viewBox="0 0 24 24"><use href="#i-shield" /></svg>
+          <span>Property preservation and winterization</span>
+        </div>
+
       </div>
     </div>
+  </details>
+
+  <!-- 02: Estate Services -->
+  <details class="service-category">
+    <summary>
+      <span class="category-number">02</span>
+      <h3>Estate & Property Transitions</h3>
+      <span class="category-toggle"></span>
+    </summary>
+
+    <div class="category-content">
+      <div class="category-service-grid">
+
+        <div class="category-service">
+          <svg class="i" viewBox="0 0 24 24"><use href="#i-tag" /></svg>
+          <span>Estate-sale coordination</span>
+        </div>
+
+        <div class="category-service">
+          <svg class="i" viewBox="0 0 24 24"><use href="#i-heart" /></svg>
+          <span>Donation and disposal coordination</span>
+        </div>
+
+        <div class="category-service">
+          <svg class="i" viewBox="0 0 24 24"><use href="#i-home" /></svg>
+          <span>Preparation for sale</span>
+        </div>
+
+        <div class="category-service">
+          <svg class="i" viewBox="0 0 24 24"><use href="#i-circlecheck" /></svg>
+          <span>As-is sale options</span>
+        </div>
+
+      </div>
+    </div>
+  </details>
+
+  <!-- 03: Real Estate -->
+  <details class="service-category">
+    <summary>
+      <span class="category-number">03</span>
+      <h3>Real Estate Sales & Leasing</h3>
+      <span class="category-toggle"></span>
+    </summary>
+
+    <div class="category-content">
+      <div class="category-service-grid">
+
+        <div class="category-service">
+          <svg class="i" viewBox="0 0 24 24"><use href="#i-chart" /></svg>
+          <span>Market-value analysis</span>
+        </div>
+
+        <div class="category-service">
+          <svg class="i" viewBox="0 0 24 24"><use href="#i-flag" /></svg>
+          <span>Real estate listing and marketing</span>
+        </div>
+
+        <div class="category-service">
+          <svg class="i" viewBox="0 0 24 24"><use href="#i-key" /></svg>
+          <span>Rental preparation</span>
+        </div>
+
+        <div class="category-service">
+          <svg class="i" viewBox="0 0 24 24"><use href="#i-building" /></svg>
+          <span>Leasing and ongoing property management</span>
+        </div>
+
+      </div>
+    </div>
+  </details>
+
+  <!-- 04: Coordination -->
+  <details class="service-category">
+    <summary>
+      <span class="category-number">04</span>
+      <h3>Compliance & Coordination</h3>
+      <span class="category-toggle"></span>
+    </summary>
+
+    <div class="category-content">
+      <div class="category-service-grid">
+
+        <div class="category-service">
+          <svg class="i" viewBox="0 0 24 24"><use href="#i-users" /></svg>
+          <span>Contractor coordination</span>
+        </div>
+
+        <div class="category-service">
+          <svg class="i" viewBox="0 0 24 24"><use href="#i-filecheck" /></svg>
+          <span>City rental registration and property-compliance coordination</span>
+        </div>
+
+      </div>
+    </div>
+  </details>
+
+</div>
+
+
+
+
+
   </div>
 </section>
 
