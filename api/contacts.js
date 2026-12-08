@@ -19,14 +19,22 @@ const withErrorHandling = (handler) => async (req, res) => {
     if (!res.writableEnded) {
       return res.status(500).json({
         success: false,
-        error: { code: 'SERVER_ERROR', message: 'Internal server error' }
+        error: { code: 'SERVER_ERROR', message: 'Internal server error', detail: error.message }
       });
     }
   }
 };
 
 const handler = async (req, res) => {
-  await connectDB();
+  try {
+    await connectDB();
+  } catch (error) {
+    console.error('Database connection failed:', error);
+    return res.status(500).json({
+      success: false,
+      error: { code: 'DB_CONNECTION_FAILED', message: 'Database connection failed', detail: error.message }
+    });
+  }
 
   // GET /api/contacts - List contacts
   if (req.method === 'GET') {
@@ -41,6 +49,8 @@ const handler = async (req, res) => {
       if (status) query.status = status;
       if (tag) query.tag = tag;
 
+      console.log('Fetching contacts with query:', query);
+
       const [contacts, total] = await Promise.all([
         Contact.find(query)
           .sort({ createdAt: -1 })
@@ -49,6 +59,8 @@ const handler = async (req, res) => {
           .lean(),
         Contact.countDocuments(query)
       ]);
+
+      console.log(`Found ${contacts.length} contacts out of ${total} total`);
 
       return res.status(200).json({
         success: true,
@@ -64,7 +76,7 @@ const handler = async (req, res) => {
       console.error('Error fetching contacts:', error);
       return res.status(500).json({
         success: false,
-        error: { code: 'SERVER_ERROR', message: 'Failed to fetch contacts' }
+        error: { code: 'SERVER_ERROR', message: 'Failed to fetch contacts', detail: error.message }
       });
     }
   }
@@ -112,7 +124,7 @@ const handler = async (req, res) => {
       }
       return res.status(500).json({
         success: false,
-        error: { code: 'SERVER_ERROR', message: 'Failed to process your request' }
+        error: { code: 'SERVER_ERROR', message: 'Failed to process your request', detail: error.message }
       });
     }
   }
