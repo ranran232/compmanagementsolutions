@@ -1288,18 +1288,18 @@
       inset: 0;
       background:
     linear-gradient(
-        180deg,
-        rgba(2, 41, 108, 0.82) 0%,
-        rgba(2, 41, 108, 0.58) 38%,
-        rgba(2, 41, 108, 0.72) 78%,
-        rgba(2, 41, 108, 0.92) 100%
-    ),
-    linear-gradient(
-        90deg,
-        rgba(2, 41, 108, 0.55) 0%,
-        rgba(2, 41, 108, 0.1) 45%,
-        rgba(2, 41, 108, 0.05) 100%
-    );
+    180deg,
+    rgba(2, 35, 85, 0.62) 0%,
+    rgba(2, 35, 85, 0.42) 45%,
+    rgba(2, 35, 85, 0.68) 100%
+),
+linear-gradient(
+    90deg,
+    rgba(2, 35, 85, 0.82) 0%,
+    rgba(2, 35, 85, 0.65) 35%,
+    rgba(2, 35, 85, 0.28) 68%,
+    rgba(2, 35, 85, 0.12) 100%
+);
     }
 
     .hero-inner {
@@ -1906,105 +1906,6 @@
       box-shadow: 0 0 0 2px #e0645a;
     }
 
-    /* self-styled bot check (not affiliated with any third-party verification service) */
-    .bot-check {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-      background: #ffffff;
-      border-radius: 8px;
-      padding: 16px 18px;
-      max-width: 320px;
-    }
-
-    .bot-check .bc-left {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-    }
-
-    .bot-check .bc-box {
-      width: 26px;
-      height: 26px;
-      border-radius: 4px;
-      border: 2px solid #8a8a8a;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      flex-shrink: 0;
-      background: #fff;
-      transition: border-color 0.15s ease, background 0.15s ease;
-    }
-
-    .bot-check .bc-box svg {
-      width: 16px;
-      height: 16px;
-      opacity: 0;
-      transform: scale(0.5);
-      transition: opacity 0.15s ease, transform 0.15s ease;
-      stroke: #fff;
-    }
-
-    .bot-check.checked .bc-box {
-      background: var(--brass-600);
-      border-color: var(--brass-600);
-    }
-
-    .bot-check.checked .bc-box svg {
-      opacity: 1;
-      transform: scale(1);
-    }
-
-    .bot-check .bc-spin {
-      width: 26px;
-      height: 26px;
-      border-radius: 50%;
-      border: 3px solid #d9d9d9;
-      border-top-color: var(--brass-600);
-      display: none;
-      flex-shrink: 0;
-      animation: bcspin 0.7s linear infinite;
-    }
-
-    .bot-check.checking .bc-box {
-      display: none;
-    }
-
-    .bot-check.checking .bc-spin {
-      display: block;
-    }
-
-    @keyframes bcspin {
-      to {
-        transform: rotate(360deg);
-      }
-    }
-
-    .bot-check .bc-label {
-      font-size: 0.92rem;
-      color: var(--ink-900);
-      font-weight: 500;
-    }
-
-    .bot-check .bc-badge {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 2px;
-      font-size: 0.56rem;
-      color: var(--ink-500);
-      letter-spacing: 0.02em;
-      text-align: center;
-    }
-
-    .bot-check .bc-badge svg {
-      width: 20px;
-      height: 20px;
-      stroke: var(--slate-500);
-    }
-
     .contact-form .submit-row {
       display: flex;
       align-items: center;
@@ -2047,6 +1948,366 @@
 
     .form-note.success {
       color: #9fd6a8;
+    }
+
+    /* ---------- CONTACT MODAL ---------- */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.6);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 1000;
+      padding: 24px;
+      animation: fadeIn 200ms ease;
+    }
+
+    .modal-overlay.open {
+      display: flex;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    .contact-modal {
+      background: var(--bg-raised);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      width: 100%;
+      max-width: 560px;
+      max-height: 90vh;
+      overflow-y: auto;
+      box-shadow: var(--shadow);
+      animation: slideUp 300ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    @keyframes slideUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 24px 28px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .modal-title {
+      font-size: 1.5rem;
+      font-weight: 600;
+      font-family: "Fraunces", serif;
+      color: var(--text);
+    }
+
+    .modal-close {
+      width: 40px;
+      height: 40px;
+      border: none;
+      background: transparent;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+
+    .modal-close:hover {
+      background: var(--bg-sunken);
+      color: var(--text);
+    }
+
+    .modal-close svg {
+      width: 20px;
+      height: 20px;
+    }
+
+    .modal-body {
+      padding: 28px;
+    }
+
+    .modal-form-head {
+      text-align: center;
+      margin-bottom: 32px;
+    }
+
+    .modal-form-head h2 {
+      font-size: 1.5rem;
+      font-weight: 600;
+      font-family: "Fraunces", serif;
+      color: var(--accent);
+    }
+
+    .modal-form-head p {
+      margin-top: 10px;
+      color: var(--text-muted);
+      font-size: 0.98rem;
+    }
+
+    .modal-contact-form {
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+    }
+
+    .modal-f-group label {
+      display: block;
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: var(--accent);
+      margin-bottom: 10px;
+    }
+
+    .modal-f-group label .req {
+      color: #e0645a;
+      margin-left: 3px;
+    }
+
+    .modal-f-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+    }
+
+    @media (max-width: 520px) {
+      .modal-f-row {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .modal-f-field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .modal-f-field .f-sub {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+    }
+
+    .modal-contact-form input[type="text"],
+    .modal-contact-form input[type="email"],
+    .modal-contact-form input[type="tel"],
+    .modal-contact-form textarea {
+      width: 100%;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px 14px;
+      font-family: "Inter", sans-serif;
+      font-size: 0.95rem;
+      background: var(--bg);
+      color: var(--text);
+      transition: box-shadow 0.15s ease, border-color 0.15s ease;
+    }
+
+    .modal-contact-form textarea {
+      resize: vertical;
+      min-height: 140px;
+    }
+
+    .modal-contact-form input:focus,
+    .modal-contact-form textarea:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 35%, transparent);
+    }
+
+    .modal-contact-form input:invalid:not(:placeholder-shown),
+    .modal-contact-form textarea:invalid:not(:placeholder-shown) {
+      box-shadow: 0 0 0 2px #e0645a;
+    }
+
+    /* Opt-in checkbox */
+    .modal-opt-in {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 16px;
+      background: var(--bg-sunken);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      margin: 8px 0;
+    }
+
+    .modal-opt-in input[type="checkbox"] {
+      width: 20px;
+      height: 20px;
+      flex-shrink: 0;
+      margin-top: 2px;
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+
+    .modal-opt-in label {
+      font-size: 0.9rem;
+      color: var(--text);
+      line-height: 1.5;
+      cursor: pointer;
+    }
+
+    .modal-opt-in label a {
+      color: var(--accent);
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+
+    .modal-opt-in label a:hover {
+      color: var(--brass-400);
+    }
+
+    .modal-submit-row {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+      justify-content: center;
+      margin-top: 8px;
+    }
+
+    .modal-btn-submit {
+      background: var(--accent);
+      color: var(--accent-ink);
+      border: none;
+      border-radius: 8px;
+      padding: 14px 34px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: background 0.15s ease, opacity 0.15s ease, transform 0.15s ease;
+    }
+
+    .modal-btn-submit:hover:not(:disabled) {
+      background: var(--brass-400);
+      transform: translateY(-1px);
+    }
+
+    .modal-btn-submit:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .modal-form-note {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      text-align: center;
+      transition: opacity 0.2s ease, color 0.2s ease;
+    }
+
+    .modal-form-note.error {
+      color: #f0a49c;
+    }
+
+    .modal-form-note.success {
+      color: #9fd6a8;
+    }
+
+    /* Success state - replaces form content */
+    .modal-success {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      padding: 24px 16px;
+      animation: successReveal 0.4s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .modal-success.visible {
+      display: flex;
+    }
+
+    @keyframes successReveal {
+      from {
+        opacity: 0;
+        transform: translateY(16px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .success-icon {
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #059669, #10b981);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 20px;
+      animation: iconPop 0.5s cubic-bezier(0.22, 1, 0.36, 1) 0.1s both;
+    }
+
+    @keyframes iconPop {
+      0% { transform: scale(0); }
+      50% { transform: scale(1.15); }
+      100% { transform: scale(1); }
+    }
+
+    .success-icon svg {
+      width: 28px;
+      height: 28px;
+      stroke: white;
+      stroke-width: 3;
+      animation: checkDraw 0.4s ease 0.3s both;
+    }
+
+    @keyframes checkDraw {
+      from { stroke-dashoffset: 40; }
+      to { stroke-dashoffset: 0; }
+    }
+
+    .success-icon svg path {
+      stroke-dasharray: 40;
+      stroke-dashoffset: 40;
+    }
+
+    .success-title {
+      font-family: "Fraunces", serif;
+      font-size: 1.35rem;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 8px;
+    }
+
+    .success-message {
+      font-size: 0.95rem;
+      color: var(--text-muted);
+      line-height: 1.5;
+      max-width: 280px;
+    }
+
+    .success-close-hint {
+      margin-top: 20px;
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      animation: fadeIn 0.3s ease 0.8s both;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    /* Form hiding animation */
+    .modal-contact-form.hiding {
+      animation: formHide 0.25s ease forwards;
+      pointer-events: none;
+    }
+
+    @keyframes formHide {
+      from { opacity: 1; transform: translateY(0); }
+      to { opacity: 0; transform: translateY(-12px); }
     }
 
     /* ---------- FOOTER ---------- */
@@ -2282,7 +2543,7 @@
             <path d="m3 7 9 6 9-6" />
           </svg>
         </a>
-        <a class="btn btn-primary" href="#contact">Request a proposal</a>
+        <button class="btn btn-primary" id="openContactModalNav" type="button">Request a proposal</button>
       </div>
       <button class="burger" id="burgerBtn" aria-label="Toggle menu" aria-expanded="false">
         <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round">
@@ -2296,7 +2557,7 @@
       <a class="navlink" href="#about">About</a>
       <a class="navlink" href="#contact">Contact</a>
       <a class="navlink" href="tel:+12487912161">Call (248) 791-2161</a>
-      <a class="btn btn-primary" href="#contact">Request a proposal</a>
+      <button class="btn btn-primary" id="openContactModalMobile" type="button">Request a proposal</button>
     </div>
   </header>
 
@@ -2306,8 +2567,7 @@
       <div class="hero-photo"></div>
       <div class="wrap hero-inner">
         <div class="hero-copy reveal-up">
-          <div class="badge-row"><span class="dot"></span><span>Licensed &middot; Bonded &middot; Insured &mdash;
-              Detroit, MI</span></div>
+          
           <h1>We make being <em>a landlord</em> easy.</h1>
           <p class="hero-sub">Own your property with ease. Let us take care of the hard part &mdash; you collect rent
             and build equity. Full-service real estate management for single-family and multi-family units across metro
@@ -2777,6 +3037,13 @@
               <a class="btn btn-ghost" href="mailto:office@cms-detroit.com"
                 style="border-color: color-mix(in srgb, var(--navy-ink) 24%, transparent); color: var(--navy-ink);">Email
                 us</a>
+              <button class="btn btn-primary" id="openContactModal" type="button">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/>
+                  <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>
+                </svg>
+                Contact Us
+              </button>
             </div>
           </div>
           <div class="cta-contact">
@@ -2826,69 +3093,81 @@
             </div>
           </div>
         </div>
+      </div>
+    </section>
 
-        <div class="form-band reveal">
-          <div class="form-head">
-            <h2>Contact Us</h2>
+    <!-- Contact Modal -->
+    <div class="modal-overlay" id="contactModal">
+      <div class="contact-modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+        <div class="modal-header">
+          <h2 class="modal-title" id="modalTitle">Contact Us</h2>
+          <button class="modal-close" id="modalClose" aria-label="Close modal">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="18" y1="6" x2="6" y2="18"/>
+              <line x1="6" y1="6" x2="18" y2="18"/>
+            </svg>
+          </button>
+        </div>
+        <div class="modal-body">
+          <div class="modal-form-head">
+            <h2>Get in touch</h2>
             <p>Tell us about the property and we'll get back to you shortly.</p>
           </div>
-          <form class="contact-form" id="cmsContactForm" novalidate>
-            <div class="f-group">
-              <label for="fName">Name<span class="req">*</span></label>
-              <div class="f-row">
-                <div class="f-field">
-                  <input type="text" id="fName" name="firstName" placeholder="" required autocomplete="given-name">
+          <form class="modal-contact-form" id="modalContactForm" novalidate>
+            <div class="modal-f-group">
+              <label for="modalFirstName">Name<span class="req">*</span></label>
+              <div class="modal-f-row">
+                <div class="modal-f-field">
+                  <input type="text" id="modalFirstName" name="firstName" placeholder="" required autocomplete="given-name">
                   <span class="f-sub">First</span>
                 </div>
-                <div class="f-field">
-                  <input type="text" id="lName" name="lastName" placeholder="" required autocomplete="family-name">
+                <div class="modal-f-field">
+                  <input type="text" id="modalLastName" name="lastName" placeholder="" required autocomplete="family-name">
                   <span class="f-sub">Last</span>
                 </div>
               </div>
             </div>
 
-            <div class="f-group">
-              <label for="fEmail">Email<span class="req">*</span></label>
-              <input type="email" id="fEmail" name="email" placeholder="" required autocomplete="email">
+            <div class="modal-f-group">
+              <label for="modalEmail">Email<span class="req">*</span></label>
+              <input type="email" id="modalEmail" name="email" placeholder="" required autocomplete="email">
             </div>
 
-            <div class="f-group">
-              <label for="fMessage">Message<span class="req">*</span></label>
-              <textarea id="fMessage" name="message" required
-                placeholder="Property address and what you need help with..."></textarea>
+            <div class="modal-f-group">
+              <label for="modalPhone">Phone</label>
+              <input type="tel" class="form-input" id="modalPhone" name="phone" placeholder="" autocomplete="tel">
             </div>
 
-            <div class="f-group" style="margin-bottom:0;">
-              <div class="bot-check" id="botCheck" role="checkbox" aria-checked="false" tabindex="0">
-                <div class="bc-left">
-                  <div class="bc-box">
-                    <svg viewBox="0 0 24 24" fill="none" stroke-width="3" stroke-linecap="round"
-                      stroke-linejoin="round">
-                      <path d="M20 6 9 17l-5-5" />
-                    </svg>
-                  </div>
-                  <div class="bc-spin"></div>
-                  <span class="bc-label">I'm not a robot</span>
-                </div>
-                <div class="bc-badge">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
-                    <rect x="4" y="10" width="16" height="10" rx="2" />
-                    <path d="M8 10V7a4 4 0 0 1 8 0v3" />
-                  </svg>
-                  <span>Security<br>check</span>
-                </div>
-              </div>
+            <div class="modal-f-group">
+              <label for="modalMessage">Message<span class="req">*</span></label>
+              <textarea id="modalMessage" name="message" required placeholder="Property address and what you need help with..."></textarea>
             </div>
 
-            <div class="submit-row">
-              <button type="submit" class="btn-submit" id="cmsSubmitBtn" disabled>Submit</button>
-              <span class="form-note" id="cmsFormNote">Verify you're not a robot, then submit &mdash; your email app
-                will open with your message ready to send.</span>
+            <div class="modal-opt-in">
+              <input type="checkbox" id="modalOptIn" name="optIn" required>
+              <label for="modalOptIn">I agree to be contacted regarding my inquiry. <a href="#privacy" target="_blank" rel="noopener">Privacy Policy</a></label>
+            </div>
+
+            <div class="modal-submit-row">
+              <button type="submit" class="modal-btn-submit" id="modalSubmitBtn">Submit</button>
+              <span class="modal-form-note" id="modalFormNote">Fill in the form and submit — we'll get back to you shortly.</span>
             </div>
           </form>
+
+          <!-- Success State -->
+          <div class="modal-success" id="modalSuccess" role="status" aria-live="polite">
+            <div class="success-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M20 6 9 17l-5-5"/>
+              </svg>
+            </div>
+            <h3 class="success-title" id="successTitle">Message Sent!</h3>
+            <p class="success-message" id="successMessage">Thank you for reaching out. We'll get back to you within 24 hours.</p>
+            <p class="success-close-hint">This window will close automatically</p>
+          </div>
         </div>
       </div>
-    </section>
+    </div>
   </main>
 
   <footer>
@@ -3111,59 +3390,125 @@
 
     (function () {
       try {
-        // ---- contact form: self-styled bot check + mailto submit ----
-        var form = document.getElementById('cmsContactForm');
-        var botCheck = document.getElementById('botCheck');
-        var submitBtn = document.getElementById('cmsSubmitBtn');
-        var note = document.getElementById('cmsFormNote');
-        var verified = false;
+        // ---- Contact Modal ----
+        var modal = document.getElementById('contactModal');
+        var openBtns = [
+          document.getElementById('openContactModal'),
+          document.getElementById('openContactModalNav'),
+          document.getElementById('openContactModalMobile')
+        ];
+        var closeBtn = document.getElementById('modalClose');
+        var form = document.getElementById('modalContactForm');
+        var submitBtn = document.getElementById('modalSubmitBtn');
+        var note = document.getElementById('modalFormNote');
+        var isSubmitting = false;
 
-        function verify() {
-          if (verified || botCheck.classList.contains('checking')) return;
-          botCheck.classList.add('checking');
-          botCheck.setAttribute('aria-checked', 'false');
-          window.setTimeout(function () {
-            botCheck.classList.remove('checking');
-            botCheck.classList.add('checked');
-            botCheck.setAttribute('aria-checked', 'true');
-            verified = true;
-            submitBtn.disabled = false;
-            note.textContent = "Verified — fill in the form and submit when you're ready.";
-            note.className = 'form-note success';
-          }, 700);
+        function openModal() {
+          modal.classList.add('open');
+          document.body.style.overflow = 'hidden';
+          // Focus first input after animation
+          setTimeout(function() {
+            document.getElementById('modalFirstName').focus();
+          }, 300);
         }
-        botCheck.addEventListener('click', verify);
-        botCheck.addEventListener('keydown', function (e) {
-          if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); verify(); }
+
+        function closeModal() {
+          modal.classList.remove('open');
+          document.body.style.overflow = '';
+        }
+
+        openBtns.forEach(function(btn) {
+          if (btn) btn.addEventListener('click', openModal);
         });
 
+        if (closeBtn) closeBtn.addEventListener('click', closeModal);
+
+        // Close on overlay click
+        modal.addEventListener('click', function(e) {
+          if (e.target === modal) closeModal();
+        });
+
+        // Close on Escape key
+        document.addEventListener('keydown', function(e) {
+          if (e.key === 'Escape' && modal.classList.contains('open')) {
+            closeModal();
+          }
+        });
+
+        // Form submission via API
         if (form) {
-          form.addEventListener('submit', function (e) {
+          form.addEventListener('submit', async function (e) {
             e.preventDefault();
-            if (!verified) {
-              note.textContent = "Please verify you're not a robot first.";
-              note.className = 'form-note error';
-              return;
-            }
             if (!form.checkValidity()) {
               form.reportValidity();
               return;
             }
+            if (isSubmitting) return;
+
             var first = form.firstName.value.trim();
             var last = form.lastName.value.trim();
             var email = form.email.value.trim();
+            var phone = form.phone ? form.phone.value.trim() : '';
             var message = form.message.value.trim();
-            var subject = 'Property management inquiry from ' + first + ' ' + last;
-            var body = 'Name: ' + first + ' ' + last + '\n' + 'Email: ' + email + '\n\n' + message;
-            var mailto = 'mailto:office@cms-detroit.com'
-              + '?subject=' + encodeURIComponent(subject)
-              + '&body=' + encodeURIComponent(body);
-            note.textContent = 'Opening your email app to send this to us...';
-            note.className = 'form-note success';
-            window.location.href = mailto;
+
+            submitBtn.disabled = true;
+            isSubmitting = true;
+            note.textContent = 'Sending...';
+            note.className = 'modal-form-note';
+
+            try {
+              var response = await fetch('/api/contacts', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ firstName: first, lastName: last, email: email, phone: phone, message: message })
+              });
+
+              var data = await response.json();
+
+              if (response.ok && data.success) {
+                // Hide form with animation
+                form.classList.add('hiding');
+                // Show success state after form hides
+                setTimeout(function() {
+                  form.style.display = 'none';
+                  var successEl = document.getElementById('modalSuccess');
+                  if (successEl) {
+                    successEl.classList.add('visible');
+                    // Update success message from API response
+                    var successMsg = successEl.querySelector('#successMessage');
+                    if (successMsg && data.message) {
+                      successMsg.textContent = data.message;
+                    }
+                  }
+                  // Close modal after delay
+                  setTimeout(closeModal, 2500);
+                }, 250);
+              } else {
+                throw new Error(data.error?.message || 'Submission failed');
+              }
+            } catch (err) {
+              console.error('Contact form error:', err);
+              note.textContent = 'Something went wrong. Please try again or call us directly.';
+              note.className = 'modal-form-note error';
+              submitBtn.disabled = false;
+              isSubmitting = false;
+            }
           });
         }
-      } catch (err) { /* form still displays without JS enhancement */ }
+
+        // Reset form when modal closes
+        modal.addEventListener('transitionend', function(e) {
+          if (e.target === modal && !modal.classList.contains('open')) {
+            form.reset();
+            form.style.display = '';
+            form.classList.remove('hiding');
+            var successEl = document.getElementById('modalSuccess');
+            if (successEl) successEl.classList.remove('visible');
+            note.textContent = 'Fill in the form and submit — we\'ll get back to you shortly.';
+            note.className = 'modal-form-note';
+          }
+        });
+      } catch (err) { /* modal still works without JS enhancement */ }
     })();
   </script>
 </body>

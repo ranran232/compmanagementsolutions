@@ -1,0 +1,1860 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Leads Pipeline</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --bg: #f4f5f8;
+  --card-bg: #ffffff;
+  --border: #e4e6eb;
+  --text: #1a1d21;
+  --text-muted: #757b8a;
+  --primary: #2563eb;
+  --primary-hover: #1d4ed8;
+  --primary-light: #eff6ff;
+  --success: #059669;
+  --success-light: #ecfdf5;
+  --warning: #d97706;
+  --warning-light: #fffbeb;
+  --danger: #dc2626;
+  --danger-light: #fef2f2;
+  --purple: #7c3aed;
+  --purple-light: #f5f3ff;
+  --shadow-sm: 0 1px 2px rgba(0,0,0,0.05);
+  --shadow: 0 4px 6px -1px rgba(0,0,0,0.1), 0 2px 4px -2px rgba(0,0,0,0.1);
+  --shadow-lg: 0 10px 15px -3px rgba(0,0,0,0.1), 0 4px 6px -4px rgba(0,0,0,0.1);
+  --radius: 10px;
+  --radius-sm: 6px;
+  --transition: 150ms ease;
+}
+
+body {
+  font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+}
+
+.app {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+/* Header */
+.header {
+  background: var(--card-bg);
+  border-bottom: 1px solid var(--border);
+  padding: 16px 24px;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: var(--shadow-sm);
+}
+
+.header-content {
+  max-width: 100%;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+
+.header-left {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--text);
+  text-decoration: none;
+}
+
+.logo-icon {
+  width: 36px;
+  height: 36px;
+  background: var(--primary);
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-size: 16px;
+}
+
+.breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+.breadcrumb a {
+  color: var(--text-muted);
+  text-decoration: none;
+  transition: color var(--transition);
+}
+
+.breadcrumb a:hover {
+  color: var(--primary);
+}
+
+.breadcrumb-separator {
+  color: var(--border);
+}
+
+.header-right {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.stats-summary {
+  display: flex;
+  gap: 20px;
+  padding: 0 16px;
+  border-left: 1px solid var(--border);
+  border-right: 1px solid var(--border);
+  height: 40px;
+  align-items: center;
+}
+
+.stat-item {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.stat-value {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--text);
+  line-height: 1;
+}
+
+.stat-label {
+  font-size: 11px;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 18px;
+  font-size: 13px;
+  font-weight: 600;
+  border-radius: var(--radius-sm);
+  border: none;
+  cursor: pointer;
+  transition: all var(--transition);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.btn-primary {
+  background: var(--primary);
+  color: white;
+}
+
+.btn-primary:hover {
+  background: var(--primary-hover);
+  box-shadow: var(--shadow);
+}
+
+.btn-secondary {
+  background: var(--card-bg);
+  color: var(--text);
+  border: 1px solid var(--border);
+}
+
+.btn-secondary:hover {
+  background: var(--bg);
+  border-color: var(--text-muted);
+}
+
+.btn-icon {
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border-radius: var(--radius-sm);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  color: var(--text);
+}
+
+.btn-icon:hover {
+  background: var(--bg);
+  border-color: var(--text-muted);
+}
+
+/* Main Content */
+.main {
+  flex: 1;
+  overflow: hidden;
+  padding-top: 5px;
+}
+
+.pipeline-wrapper {
+  overflow-x: auto;
+  overflow-y: hidden;
+  margin: 0 -24px;
+  padding: 0 24px 24px;
+  /* Sticky horizontal scrollbar at bottom of viewport */
+  position: sticky;
+  bottom: 0;
+  height: calc(100vh - 96px);
+  /* Visible scrollbar styling */
+  scrollbar-width: thick;
+  scrollbar-color: var(--primary) var(--bg);
+}
+
+/* Custom scrollbar for WebKit browsers */
+.pipeline-wrapper::-webkit-scrollbar {
+  height: 14px;
+}
+
+.pipeline-wrapper::-webkit-scrollbar-track {
+  background: var(--bg);
+  border-radius: 7px;
+  border: 2px solid var(--card-bg);
+  margin: 0 8px;
+}
+
+.pipeline-wrapper::-webkit-scrollbar-thumb {
+  background: linear-gradient(135deg, var(--primary), var(--purple));
+  border-radius: 7px;
+  border: 3px solid var(--bg);
+  min-width: 80px;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.3), inset 0 -1px 0 rgba(0,0,0,0.1);
+}
+
+.pipeline-wrapper::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(135deg, var(--primary-hover), var(--purple));
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.4), inset 0 -1px 0 rgba(0,0,0,0.2);
+}
+
+.pipeline-wrapper::-webkit-scrollbar-thumb:active {
+  background: linear-gradient(135deg, #1742a5, #6d28d9);
+}
+
+.pipeline-wrapper::-webkit-scrollbar-corner {
+  background: var(--bg);
+}
+
+/* Scroll indicator - gradient fade on right when scrollable */
+.pipeline-wrapper::after {
+  content: '';
+  position: absolute;
+  right: 0;
+  top: 0;
+  bottom: 24px;
+  width: 60px;
+  background: linear-gradient(90deg, transparent, var(--bg));
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  z-index: 5;
+}
+
+.pipeline-wrapper.scroll-hint::after {
+  opacity: 1;
+}
+
+/* Scrollbar gutter for Firefox */
+@supports (scrollbar-gutter: stable) {
+  .pipeline-wrapper {
+    scrollbar-gutter: stable both-edges;
+  }
+}
+
+.pipeline {
+  display: flex;
+  gap: 16px;
+  min-width: max-content;
+  align-items: flex-start;
+  height: 100%;
+}
+
+.pipeline-column {
+  background: var(--bg);
+  border-radius: var(--radius);
+  min-width: 300px;
+  max-width: 300px;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  box-shadow: var(--shadow-sm);
+  border: 1px solid var(--border);
+}
+
+.column-header {
+  padding: 16px;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--card-bg);
+  border-radius: var(--radius) var(--radius) 0 0;
+  position: sticky;
+  z-index: 10;
+}
+
+.column-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.column-color {
+  width: 12px;
+  height: 12px;
+  border-radius: 3px;
+  flex-shrink: 0;
+}
+
+.column-name {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.column-count {
+  background: var(--bg);
+  color: var(--text-muted);
+  font-size: 12px;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: 20px;
+  min-width: 32px;
+  text-align: center;
+}
+
+.column-actions {
+  display: flex;
+  gap: 4px;
+}
+
+.column-btn {
+  width: 28px;
+  height: 28px;
+  border: none;
+  background: transparent;
+  border-radius: var(--radius-sm);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: all var(--transition);
+}
+
+.column-btn:hover {
+  background: var(--bg);
+  color: var(--text);
+}
+
+.column-content {
+  flex: 1;
+  overflow-y: auto;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-height: 200px;
+}
+
+.column-content.drag-over {
+  background: var(--primary-light);
+  border-radius: var(--radius-sm);
+}
+
+.lead-card {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 14px;
+  cursor: grab;
+  box-shadow: var(--shadow-sm);
+  transition: all var(--transition);
+  position: relative;
+}
+
+.lead-card:not(.dragging):hover {
+  box-shadow: var(--shadow);
+  border-color: var(--primary);
+  transform: translateY(-2px);
+}
+
+.lead-card.dragging {
+  opacity: 0.5;
+  cursor: grabbing;
+  box-shadow: var(--shadow-lg);
+}
+
+.lead-card.drag-over {
+  border-color: var(--primary);
+  background: var(--primary-light);
+}
+
+.lead-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.lead-name {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text);
+  line-height: 1.3;
+}
+
+.lead-value {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--success);
+  white-space: nowrap;
+}
+
+.lead-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.meta-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.meta-icon {
+  width: 16px;
+  height: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  color: var(--text-muted);
+}
+
+.meta-text {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.lead-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px solid var(--border);
+}
+
+.tag {
+  font-size: 10px;
+  font-weight: 600;
+  padding: 3px 8px;
+  border-radius: 4px;
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+}
+
+.tag-primary { background: var(--primary-light); color: var(--primary); }
+.tag-success { background: var(--success-light); color: var(--success); }
+.tag-warning { background: var(--warning-light); color: var(--warning); }
+.tag-danger { background: var(--danger-light); color: var(--danger); }
+.tag-purple { background: var(--purple-light); color: var(--purple); }
+
+.lead-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px solid var(--border);
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+.lead-actions {
+  display: flex;
+  gap: 4px;
+  opacity: 0;
+  transition: opacity var(--transition);
+}
+
+.lead-card:hover .lead-actions {
+  opacity: 1;
+}
+
+.action-btn {
+  width: 28px;
+  height: 28px;
+  border: none;
+  background: transparent;
+  border-radius: var(--radius-sm);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: all var(--transition);
+}
+
+.stage-select {
+  flex: 1;
+  max-width: 140px;
+  padding: 6px 10px;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text);
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23757b8a' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 8px center;
+  padding-right: 30px;
+  transition: border-color var(--transition), box-shadow var(--transition);
+}
+
+.stage-select:hover {
+  border-color: var(--primary);
+}
+
+.stage-select:focus {
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px var(--primary-light);
+}
+
+.stage-select option {
+  padding: 8px;
+}
+
+.action-btn:hover {
+  background: var(--bg);
+  color: var(--text);
+}
+
+.action-btn.delete:hover {
+  background: var(--danger-light);
+  color: var(--danger);
+}
+
+/* Add Lead Button */
+.add-lead-btn {
+  width: 100%;
+  padding: 12px;
+  border: 2px dashed var(--border);
+  background: transparent;
+  border-radius: var(--radius-sm);
+  color: var(--text-muted);
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all var(--transition);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.add-lead-btn:hover {
+  border-color: var(--primary);
+  color: var(--primary);
+  background: var(--primary-light);
+}
+
+/* Modal */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.5);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  padding: 24px;
+  animation: fadeIn 150ms ease;
+}
+
+.modal-overlay.open {
+  display: flex;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.modal {
+  background: var(--card-bg);
+  border-radius: var(--radius);
+  width: 100%;
+  max-width: 480px;
+  max-height: 90vh;
+  overflow-y: auto;
+  box-shadow: var(--shadow-lg);
+  animation: slideUp 200ms ease;
+}
+
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slideIn {
+  from { opacity: 0; transform: translateX(100px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes slideOut {
+  from { opacity: 1; transform: translateX(0); }
+  to { opacity: 0; transform: translateX(100px); }
+}
+
+.modal-header {
+  padding: 20px 24px;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.modal-title {
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.modal-close {
+  width: 36px;
+  height: 36px;
+  border: none;
+  background: transparent;
+  border-radius: var(--radius-sm);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: all var(--transition);
+}
+
+.modal-close:hover {
+  background: var(--bg);
+  color: var(--text);
+}
+
+.modal-body {
+  padding: 24px;
+}
+
+.form-group {
+  margin-bottom: 20px;
+}
+
+.form-label {
+  display: block;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text);
+  margin-bottom: 6px;
+}
+
+.form-label.required::after {
+  content: " *";
+  color: var(--danger);
+}
+
+.form-input, .form-select, .form-textarea {
+  width: 100%;
+  padding: 10px 12px;
+  font-size: 14px;
+  font-family: inherit;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--card-bg);
+  color: var(--text);
+  transition: all var(--transition);
+}
+
+.form-input:focus, .form-select:focus, .form-textarea:focus {
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px var(--primary-light);
+}
+
+.form-input::placeholder {
+  color: var(--text-muted);
+}
+
+.form-textarea {
+  min-height: 100px;
+  resize: vertical;
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.modal-footer {
+  padding: 16px 24px;
+  border-top: 1px solid var(--border);
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  background: var(--bg);
+  border-radius: 0 0 var(--radius) var(--radius);
+}
+
+/* Empty State */
+.empty-state {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 20px;
+  text-align: center;
+  color: var(--text-muted);
+}
+
+.empty-icon {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: var(--bg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 16px;
+  color: var(--text-muted);
+}
+
+.empty-title {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text);
+  margin-bottom: 4px;
+}
+
+.empty-text {
+  font-size: 12px;
+  max-width: 200px;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--text-muted);
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+  .pipeline-column {
+    min-width: 280px;
+    max-width: 280px;
+  }
+}
+
+@media (max-width: 768px) {
+  .header-content {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+  }
+
+  .stats-summary {
+    border: none;
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    padding: 16px 0;
+    height: auto;
+    width: 100%;
+    justify-content: space-around;
+  }
+
+
+  .pipeline-wrapper {
+    position: static;
+    height: auto;
+    margin: 0 -16px;
+    padding: 0 16px;
+    overflow-x: visible;
+  }
+
+  .pipeline {
+    flex-direction: column;
+    height: auto;
+  }
+
+  .pipeline-column {
+    min-width: 100%;
+    max-width: 100%;
+    height: auto;
+    max-height: none;
+  }
+
+  .column-header {
+    position: static;
+  }
+
+  .form-row {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+}
+</style>
+</head>
+<body>
+
+<div class="app">
+  <!-- Header -->
+  <header class="header">
+    <div class="header-content">
+      <div class="header-left">
+        <a href="/" class="logo">
+          <svg class="logo-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+            <circle cx="9" cy="7" r="4"/>
+            <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
+            <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+          </svg>
+          CompManagement
+        </a>
+        <nav class="breadcrumb">
+          <a href="/admin">Admin</a>
+          <span class="breadcrumb-separator">/</span>
+          <span>Leads Pipeline</span>
+        </nav>
+      </div>
+
+      <div class="stats-summary" id="statsSummary">
+        <!-- Populated by JS -->
+      </div>
+
+      <div class="header-right">
+        <button class="btn-icon" id="filterBtn" title="Filters">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/>
+          </svg>
+        </button>
+        <button class="btn-icon" id="viewBtn" title="View Options">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="3" y="3" width="7" height="7"/>
+            <rect x="14" y="3" width="7" height="7"/>
+            <rect x="3" y="14" width="7" height="7"/>
+            <rect x="14" y="14" width="7" height="7"/>
+          </svg>
+        </button>
+        <button class="btn btn-primary" id="addLeadBtn">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <line x1="12" y1="5" x2="12" y2="19"/>
+            <line x1="5" y1="12" x2="19" y2="12"/>
+          </svg>
+          Add Lead
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="main">
+    <div class="pipeline-wrapper">
+      <div class="pipeline" id="pipeline">
+        <!-- Columns rendered by JS -->
+      </div>
+    </div>
+  </main>
+</div>
+
+<!-- Add/Edit Lead Modal -->
+<div class="modal-overlay" id="leadModal">
+  <div class="modal">
+    <div class="modal-header">
+      <h2 class="modal-title" id="modalTitle">Add New Lead</h2>
+      <button class="modal-close" id="modalClose">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <line x1="18" y1="6" x2="6" y2="18"/>
+          <line x1="6" y1="6" x2="18" y2="18"/>
+        </svg>
+      </button>
+    </div>
+    <form id="leadForm">
+      <div class="modal-body">
+        <input type="hidden" name="id" id="leadId">
+        <input type="hidden" name="stage" id="leadStage">
+
+        <div class="form-group">
+          <label class="form-label required" for="leadName">Lead Name</label>
+          <input type="text" class="form-input" id="leadName" name="name" placeholder="John Doe" required>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label required" for="leadEmail">Email</label>
+            <input type="email" class="form-input" id="leadEmail" name="email" placeholder="john@example.com" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="leadPhone">Phone</label>
+            <input type="tel" class="form-input" id="leadPhone" name="phone" placeholder="+1 (555) 000-0000">
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="leadCompany">Company</label>
+          <input type="text" class="form-input" id="leadCompany" name="company" placeholder="Acme Inc.">
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label" for="leadValue">Estimated Value</label>
+            <input type="number" class="form-input" id="leadValue" name="value" placeholder="0" min="0" step="100">
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="leadSource">Source</label>
+            <select class="form-select" id="leadSource" name="source">
+              <option value="">Select source</option>
+              <option value="website">Website</option>
+              <option value="referral">Referral</option>
+              <option value="social">Social Media</option>
+              <option value="ads">Paid Ads</option>
+              <option value="cold_call">Cold Call</option>
+              <option value="email">Email Campaign</option>
+              <option value="event">Event/Trade Show</option>
+              <option value="other">Other</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="leadTags">Tags</label>
+          <input type="text" class="form-input" id="leadTags" name="tags" placeholder="Comma separated: vip, enterprise, urgent">
+          <p style="font-size: 11px; color: var(--text-muted); margin-top: 4px;">Press Enter or comma to add tags</p>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="leadNotes">Notes</label>
+          <textarea class="form-textarea" id="leadNotes" name="notes" placeholder="Add any relevant notes..."></textarea>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" id="modalCancel">Cancel</button>
+        <button type="submit" class="btn btn-primary" id="modalSubmit">Save Lead</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- Confirm Delete Modal -->
+<div class="modal-overlay" id="deleteModal">
+  <div class="modal" style="max-width: 380px;">
+    <div class="modal-header">
+      <h2 class="modal-title">Delete Lead</h2>
+      <button class="modal-close" id="deleteModalClose">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <line x1="18" y1="6" x2="6" y2="18"/>
+          <line x1="6" y1="6" x2="18" y2="18"/>
+        </svg>
+      </button>
+    </div>
+    <div class="modal-body">
+      <p style="color: var(--text);">Are you sure you want to delete this lead? This action cannot be undone.</p>
+    </div>
+    <div class="modal-footer">
+      <button type="button" class="btn btn-secondary" id="deleteCancel">Cancel</button>
+      <button type="button" class="btn" id="deleteConfirm" style="background: var(--danger-light); color: var(--danger);">Delete</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// ==================== CONFIGURATION ====================
+const STAGES = [
+  { id: 'new', name: 'New Lead', color: '#3b82f6', icon: 'user-plus', order: 1 },
+  { id: 'contacted', name: 'Contacted', color: '#f59e0b', icon: 'phone', order: 2 },
+  { id: 'booked', name: 'Booked', color: '#8b5cf6', icon: 'calendar', order: 3 },
+  { id: 'won', name: 'Closed/Won', color: '#10b981', icon: 'check-circle', order: 4 },
+  { id: 'lost', name: 'Not Interested', color: '#ef4444', icon: 'x-circle', order: 5 }
+];
+
+const STAGE_ICONS = {
+  'user-plus': '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><line x1="19" y1="16" x2="19" y2="22"/><line x1="22" y1="19" x2="16" y2="19"/></svg>',
+  'phone': '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>',
+  'calendar': '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>',
+  'check-circle': '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>',
+  'x-circle': '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>',
+  'edit': '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>',
+  'trash': '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>'
+};
+
+const TAG_COLORS = ['tag-primary', 'tag-success', 'tag-warning', 'tag-danger', 'tag-purple'];
+
+// ==================== STATE ====================
+let leads = [];
+let draggedLead = null;
+let leadToDelete = null;
+
+// ==================== DOM ELEMENTS ====================
+const pipeline = document.getElementById('pipeline');
+const statsSummary = document.getElementById('statsSummary');
+const addLeadBtn = document.getElementById('addLeadBtn');
+const leadModal = document.getElementById('leadModal');
+const deleteModal = document.getElementById('deleteModal');
+const leadForm = document.getElementById('leadForm');
+const modalTitle = document.getElementById('modalTitle');
+const modalClose = document.getElementById('modalClose');
+const modalCancel = document.getElementById('modalCancel');
+const modalSubmit = document.getElementById('modalSubmit');
+const deleteModalClose = document.getElementById('deleteModalClose');
+const deleteCancel = document.getElementById('deleteCancel');
+const deleteConfirm = document.getElementById('deleteConfirm');
+
+// ==================== INITIALIZATION ====================
+document.addEventListener('DOMContentLoaded', () => {
+  loadLeads();
+  setupEventListeners();
+});
+
+// ==================== EVENT LISTENERS ====================
+function setupEventListeners() {
+  // Add lead button
+  addLeadBtn.addEventListener('click', () => openModal());
+
+  // Modal close buttons
+  modalClose.addEventListener('click', closeModal);
+  modalCancel.addEventListener('click', closeModal);
+  deleteModalClose.addEventListener('click', closeDeleteModal);
+  deleteCancel.addEventListener('click', closeDeleteModal);
+
+  // Overlay clicks
+  leadModal.addEventListener('click', (e) => {
+    if (e.target === leadModal) closeModal();
+  });
+  deleteModal.addEventListener('click', (e) => {
+    if (e.target === deleteModal) closeDeleteModal();
+  });
+
+  // Form submit
+  leadForm.addEventListener('submit', handleFormSubmit);
+
+  // Delete confirm
+  deleteConfirm.addEventListener('click', confirmDelete);
+
+  // Window resize - update scroll hint
+  window.addEventListener('resize', updateScrollHint);
+
+  // Keyboard shortcuts
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+      closeModal();
+      closeDeleteModal();
+    }
+  });
+
+  // Real-time validation clearing
+  ['leadName', 'leadEmail', 'leadValue'].forEach(id => {
+    const field = document.getElementById(id);
+    if (field) {
+      field.addEventListener('input', () => {
+        field.style.borderColor = '';
+        field.style.boxShadow = '';
+        const errorEl = field.parentNode.querySelector('.field-error');
+        if (errorEl) errorEl.remove();
+      });
+    }
+  });
+
+  // Tag input handling
+  const tagsInput = document.getElementById('leadTags');
+  tagsInput.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' || e.key === ',') {
+      e.preventDefault();
+      // Tag handling could be expanded here
+    }
+  });
+}
+
+// ==================== DATA MANAGEMENT ====================
+const API_BASE = '/api/contacts';
+
+async function loadLeads() {
+  try {
+    const response = await fetch(`${API_BASE}?limit=500`);
+    const result = await response.json();
+
+    if (result.success && result.data) {
+      leads = result.data.map(lead => normalizeLead(lead));
+    } else {
+      leads = [];
+    }
+  } catch (e) {
+    console.error('Failed to load leads:', e);
+    leads = [];
+  }
+
+  renderPipeline();
+  updateStats();
+}
+
+function normalizeLead(lead) {
+  return {
+    id: lead._id || lead.id,
+    name: lead.name || `${lead.firstName || ''} ${lead.lastName || ''}`.trim(),
+    email: lead.email || '',
+    phone: lead.phone || '',
+    company: lead.company || '',
+    value: lead.value || 0,
+    source: lead.source || '',
+    tags: Array.isArray(lead.tags) ? lead.tags : (lead.assistance || []),
+    notes: lead.notes || lead.message || '',
+    stage: lead.stage || 'new',  // Use stage from database
+    tag: lead.tag,
+    createdAt: lead.createdAt ? new Date(lead.createdAt).getTime() : Date.now(),
+    updatedAt: lead.updatedAt ? new Date(lead.updatedAt).getTime() : Date.now()
+  };
+}
+
+async function apiRequest(url, options = {}) {
+  const response = await fetch(url, {
+    headers: { 'Content-Type': 'application/json', ...options.headers },
+    ...options
+  });
+  const data = await response.json();
+  if (!response.ok || !data.success) {
+    throw new Error(data.error?.message || 'Request failed');
+  }
+  return data.data;
+}
+
+async function createLead(data, stageId) {
+  // Use admin endpoint that accepts form fields directly
+  const leadData = {
+    name: data.name,
+    email: data.email,
+    phone: data.phone,
+    company: data.company,
+    value: parseFloat(data.value) || 0,
+    source: data.source || 'admin',
+    tags: data.tags,
+    notes: data.notes
+  };
+
+  console.log('Creating lead with data:', leadData);
+
+  const created = await apiRequest(`${API_BASE}/admin`, {
+    method: 'POST',
+    body: JSON.stringify(leadData)
+  });
+
+  const normalized = normalizeLead(created);
+
+  // Check if lead already exists (by email or phone) and update instead of duplicate
+  const existingIndex = leads.findIndex(l =>
+    (normalized.email && l.email === normalized.email) ||
+    (normalized.phone && l.phone === normalized.phone)
+  );
+
+  if (existingIndex >= 0) {
+    // Update existing lead
+    leads[existingIndex] = normalized;
+    console.log('Updated existing lead in local state:', normalized.id);
+  } else {
+    // Add new lead
+    leads.unshift(normalized);
+    console.log('Added new lead to local state:', normalized.id);
+  }
+
+  renderPipeline();
+  updateStats();
+  return created;
+}
+
+async function updateLead(leadId, data) {
+  const index = leads.findIndex(l => l.id === leadId);
+  if (index === -1) return;
+
+  try {
+    const updateData = {
+      name: data.name,
+      email: data.email,
+      phone: data.phone,
+      company: data.company,
+      value: parseFloat(data.value) || 0,
+      source: data.source,
+      tags: data.tags ? data.tags.split(',').map(t => t.trim()).filter(Boolean) : [],
+      notes: data.notes,
+      stage: leads[index].stage,  // Preserve current stage
+      status: leads[index].status // Preserve current status
+    };
+
+    const updated = await apiRequest(`${API_BASE}/${leadId}`, {
+      method: 'PUT',
+      body: JSON.stringify(updateData)
+    });
+
+    // Update local state with normalized data from API
+    leads[index] = normalizeLead(updated);
+    renderPipeline();
+    updateStats();
+    showToast('Lead updated successfully', 'success');
+  } catch (e) {
+    console.error('Failed to update lead:', e);
+    showToast('Failed to update lead', 'error');
+  }
+}
+
+async function deleteLead(leadId) {
+  try {
+    await apiRequest(`${API_BASE}/${leadId}`, {
+      method: 'DELETE'
+    });
+
+    leads = leads.filter(l => l.id !== leadId);
+    renderPipeline();
+    updateStats();
+    showToast('Lead deleted successfully', 'success');
+  } catch (e) {
+    console.error('Failed to delete lead:', e);
+    showToast('Failed to delete lead', 'error');
+  }
+}
+
+async function moveLead(leadId, newStage) {
+  console.log('moveLead called:', { leadId, newStage, currentLeads: leads.map(l => ({ id: l.id, stage: l.stage })) });
+
+  const index = leads.findIndex(l => l.id === leadId);
+  if (index === -1) {
+    console.error('Lead not found:', leadId, 'Available:', leads.map(l => l.id));
+    return;
+  }
+
+  const oldStage = leads[index].stage;
+  if (oldStage === newStage) return;
+
+  // Optimistic update
+  leads[index].stage = newStage;
+  leads[index].updatedAt = Date.now();
+  renderPipeline();
+  updateStats();
+
+  // Map pipeline stage to API status
+  const statusMap = {
+    'new': 'new',
+    'contacted': 'contacted',
+    'booked': 'scheduled',
+    'won': 'completed',
+    'lost': 'archived'
+  };
+
+  try {
+    console.log('Sending API request:', { leadId, stage: newStage, status: statusMap[newStage] });
+    await apiRequest(`${API_BASE}/${leadId}`, {
+      method: 'PATCH',
+      body: JSON.stringify({
+        stage: newStage,
+        status: statusMap[newStage] || 'new'
+      })
+    });
+    console.log('Lead moved successfully:', leadId, '->', newStage);
+    showToast(`Lead moved to ${newStage}`, 'success');
+  } catch (e) {
+    console.error('Failed to update lead stage:', e);
+    // Revert on error
+    leads[index].stage = oldStage;
+    leads[index].updatedAt = Date.now();
+    renderPipeline();
+    updateStats();
+    // Show error to user
+    showToast('Failed to update lead. Changes reverted.', 'error');
+  }
+}
+
+function showToast(message, type = 'info') {
+  // Remove existing toast
+  const existing = document.querySelector('.toast');
+  if (existing) existing.remove();
+
+  const toast = document.createElement('div');
+  toast.className = `toast toast-${type}`;
+  toast.textContent = message;
+  toast.style.cssText = `
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    padding: 12px 20px;
+    border-radius: 8px;
+    background: ${type === 'error' ? '#dc2626' : '#2563eb'};
+    color: white;
+    font-size: 14px;
+    font-weight: 500;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    z-index: 10000;
+    animation: slideIn 0.3s ease;
+  `;
+  document.body.appendChild(toast);
+
+  setTimeout(() => {
+    toast.style.animation = 'slideOut 0.3s ease';
+    setTimeout(() => toast.remove(), 300);
+  }, 3000);
+}
+
+function generateId() {
+  return 'lead_' + Date.now() + '_' + Math.random().toString(36).substr(2, 9);
+}
+
+// ==================== RENDERING ====================
+function renderPipeline() {
+  pipeline.innerHTML = '';
+
+  STAGES.forEach(stage => {
+    const stageLeads = leads.filter(l => l.stage === stage.id);
+    const column = createColumn(stage, stageLeads);
+    pipeline.appendChild(column);
+  });
+
+  // Update scroll hint indicator
+  updateScrollHint();
+}
+
+function updateScrollHint() {
+  const wrapper = document.querySelector('.pipeline-wrapper');
+  if (wrapper) {
+    const isScrollable = wrapper.scrollWidth > wrapper.clientWidth;
+    wrapper.classList.toggle('scroll-hint', isScrollable);
+  }
+}
+
+function createColumn(stage, stageLeads) {
+  const column = document.createElement('div');
+  column.className = 'pipeline-column';
+  column.dataset.stage = stage.id;
+
+  column.innerHTML = `
+    <div class="column-header">
+      <div class="column-title">
+        <div class="column-color" style="background: ${stage.color}"></div>
+        <span class="column-name">${stage.name}</span>
+        <span class="column-count" id="count-${stage.id}">${stageLeads.length}</span>
+      </div>
+      <div class="column-actions">
+        <button class="column-btn" title="Column settings" data-stage="${stage.id}">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="1"/>
+            <circle cx="19" cy="12" r="1"/>
+            <circle cx="5" cy="12" r="1"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+    <div class="column-content" id="content-${stage.id}" data-stage="${stage.id}">
+      ${stageLeads.length === 0 ? renderEmptyState(stage) : ''}
+      ${stageLeads.map(lead => renderLeadCard(lead)).join('')}
+      <button class="add-lead-btn" data-stage="${stage.id}">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <line x1="12" y1="5" x2="12" y2="19"/>
+          <line x1="5" y1="12" x2="19" y2="12"/>
+        </svg>
+        Add Lead
+      </button>
+    </div>
+  `;
+
+  // Add drag and drop listeners
+  const content = column.querySelector('.column-content');
+  setupDropZone(content, stage.id);
+
+  // Add lead button in column
+  const addBtn = column.querySelector('.add-lead-btn');
+  addBtn.addEventListener('click', () => openModal(stage.id));
+
+  return column;
+}
+
+function renderEmptyState(stage) {
+  return `
+    <div class="empty-state">
+      <div class="empty-icon">
+        ${STAGE_ICONS[stage.icon]}
+      </div>
+      <div class="empty-title">No leads yet</div>
+      <div class="empty-text">Drag leads here or click "Add Lead" to get started</div>
+    </div>
+  `;
+}
+
+function renderLeadCard(lead) {
+  const tagElements = lead.tags.map((tag, i) =>
+    `<span class="tag ${TAG_COLORS[i % TAG_COLORS.length]}">${escapeHtml(tag)}</span>`
+  ).join('');
+
+  const formattedValue = lead.value > 0 ? formatCurrency(lead.value) : '—';
+  const valueClass = lead.value > 0 ? 'lead-value' : '';
+
+  return `
+    <div class="lead-card" draggable="true" data-lead-id="${lead.id}" tabindex="0" role="button" aria-label="Edit ${escapeHtml(lead.name)}">
+      <div class="lead-header">
+        <h3 class="lead-name">${escapeHtml(lead.name)}</h3>
+        <span class="${valueClass}">${formattedValue}</span>
+      </div>
+      <div class="lead-meta">
+        ${lead.email ? `
+          <div class="meta-item">
+            <span class="meta-icon">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+                <polyline points="22,6 12,13 2,6"/>
+              </svg>
+            </span>
+            <span class="meta-text">${escapeHtml(lead.email)}</span>
+          </div>
+        ` : ''}
+        ${lead.phone ? `
+          <div class="meta-item">
+            <span class="meta-icon">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+              </svg>
+            </span>
+            <span class="meta-text">${escapeHtml(lead.phone)}</span>
+          </div>
+        ` : ''}
+        ${lead.company ? `
+          <div class="meta-item">
+            <span class="meta-icon">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/>
+              </svg>
+            </span>
+            <span class="meta-text">${escapeHtml(lead.company)}</span>
+          </div>
+        ` : ''}
+      </div>
+      ${tagElements ? `<div class="lead-tags">${tagElements}</div>` : ''}
+      <div class="lead-footer">
+        <span>Updated ${formatRelativeTime(lead.updatedAt)}</span>
+        <div class="lead-actions">
+          <select class="stage-select" data-lead-id="${lead.id}" title="Change stage">
+            <option value="new" ${lead.stage === 'new' ? 'selected' : ''}>New Lead</option>
+            <option value="contacted" ${lead.stage === 'contacted' ? 'selected' : ''}>Contacted</option>
+            <option value="booked" ${lead.stage === 'booked' ? 'selected' : ''}>Booked</option>
+            <option value="won" ${lead.stage === 'won' ? 'selected' : ''}>Closed/Won</option>
+            <option value="lost" ${lead.stage === 'lost' ? 'selected' : ''}>Not Interested</option>
+          </select>
+          <button class="action-btn delete" data-lead-id="${lead.id}" title="Delete">
+            ${STAGE_ICONS.trash}
+          </button>
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+function updateStats() {
+  const total = leads.length;
+  const totalValue = leads.reduce((sum, l) => sum + (l.value || 0), 0);
+  const wonCount = leads.filter(l => l.stage === 'won').length;
+  const wonValue = leads.filter(l => l.stage === 'won').reduce((sum, l) => sum + (l.value || 0), 0);
+
+  statsSummary.innerHTML = `
+    <div class="stat-item">
+      <span class="stat-value">${total}</span>
+      <span class="stat-label">Total Leads</span>
+    </div>
+    <div class="stat-item">
+      <span class="stat-value">${formatCurrency(totalValue)}</span>
+      <span class="stat-label">Pipeline Value</span>
+    </div>
+    <div class="stat-item">
+      <span class="stat-value">${wonCount}</span>
+      <span class="stat-label">Closed Won</span>
+    </div>
+    <div class="stat-item">
+      <span class="stat-value">${formatCurrency(wonValue)}</span>
+      <span class="stat-label">Won Value</span>
+    </div>
+  `;
+
+  // Update column counts
+  STAGES.forEach(stage => {
+    const countEl = document.getElementById(`count-${stage.id}`);
+    if (countEl) {
+      countEl.textContent = leads.filter(l => l.stage === stage.id).length;
+    }
+  });
+}
+
+// ==================== DRAG AND DROP ====================
+function setupDropZone(content, stageId) {
+  content.addEventListener('dragover', (e) => {
+    e.preventDefault();
+    e.dataTransfer.dropEffect = 'move';
+    content.classList.add('drag-over');
+    console.log('Drag over:', stageId);
+  });
+
+  content.addEventListener('dragleave', (e) => {
+    // Only remove if leaving the content area entirely
+    if (!content.contains(e.relatedTarget)) {
+      content.classList.remove('drag-over');
+    }
+  });
+
+  content.addEventListener('drop', (e) => {
+    e.preventDefault();
+    content.classList.remove('drag-over');
+
+    console.log('Drop event:', { stageId, draggedLeadId: draggedLead?.id });
+    if (draggedLead) {
+      moveLead(draggedLead.id, stageId);
+      draggedLead = null;
+    } else {
+      console.warn('No draggedLead on drop');
+    }
+  });
+}
+
+document.addEventListener('dragstart', (e) => {
+  const card = e.target.closest('.lead-card');
+  if (card) {
+    draggedLead = { id: card.dataset.leadId, element: card };
+    card.classList.add('dragging');
+    e.dataTransfer.effectAllowed = 'move';
+    e.dataTransfer.setData('text/plain', card.dataset.leadId);
+    console.log('Drag start:', draggedLead.id);
+  }
+});
+
+document.addEventListener('dragend', (e) => {
+  const card = e.target.closest('.lead-card');
+  if (card) {
+    card.classList.remove('dragging');
+  }
+  console.log('Drag end, draggedLead:', draggedLead?.id);
+  draggedLead = null;
+
+  // Remove all drag-over states
+  document.querySelectorAll('.column-content.drag-over').forEach(el => {
+    el.classList.remove('drag-over');
+  });
+});
+
+// Delegate click events for lead actions
+document.addEventListener('click', (e) => {
+  const deleteBtn = e.target.closest('.delete');
+  const stageSelect = e.target.closest('.stage-select');
+  const card = e.target.closest('.lead-card');
+
+  // Handle delete button
+  if (deleteBtn) {
+    e.stopPropagation();
+    const leadId = deleteBtn.dataset.leadId;
+    openDeleteModal(leadId);
+    return;
+  }
+
+  // Don't trigger card click if interacting with dropdown
+  if (stageSelect) return;
+
+  // Handle card click - open edit modal
+  if (card) {
+    const leadId = card.dataset.leadId;
+    openModal(null, leadId);
+  }
+});
+
+// ==================== LEAD OPERATIONS (API-based) ====================
+// Note: Old localStorage-based functions removed. Using API versions defined earlier.
+
+// ==================== MODAL HANDLING ====================
+function openModal(stageId = null, leadId = null) {
+  const isEdit = leadId !== null;
+  const lead = isEdit ? leads.find(l => l.id === leadId) : null;
+
+  modalTitle.textContent = isEdit ? 'Edit Lead' : 'Add New Lead';
+  modalSubmit.textContent = isEdit ? 'Save Changes' : 'Save Lead';
+
+  // Reset form
+  leadForm.reset();
+  document.getElementById('leadId').value = leadId || '';
+  document.getElementById('leadStage').value = stageId || (lead ? lead.stage : 'new');
+  clearFieldErrors();
+
+  if (isEdit && lead) {
+    document.getElementById('leadName').value = lead.name;
+    document.getElementById('leadEmail').value = lead.email;
+    document.getElementById('leadPhone').value = lead.phone;
+    document.getElementById('leadCompany').value = lead.company;
+    document.getElementById('leadValue').value = lead.value || '';
+    document.getElementById('leadSource').value = lead.source || '';
+    document.getElementById('leadTags').value = lead.tags.join(', ');
+    document.getElementById('leadNotes').value = lead.notes;
+  } else if (stageId) {
+    document.getElementById('leadStage').value = stageId;
+  }
+
+  leadModal.classList.add('open');
+  document.body.style.overflow = 'hidden';
+
+  // Focus first input
+  setTimeout(() => document.getElementById('leadName').focus(), 100);
+}
+
+function closeModal() {
+  leadModal.classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+function openDeleteModal(leadId) {
+  leadToDelete = leadId;
+  deleteModal.classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeDeleteModal() {
+  leadToDelete = null;
+  deleteModal.classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+function handleFormSubmit(e) {
+  e.preventDefault();
+
+  // Frontend validation
+  const name = document.getElementById('leadName').value.trim();
+  const email = document.getElementById('leadEmail').value.trim();
+  const value = document.getElementById('leadValue').value;
+
+  clearFieldErrors();
+
+  let hasErrors = false;
+
+  if (!name) {
+    showFieldError('leadName', 'Name is required');
+    hasErrors = true;
+  }
+
+  if (!email) {
+    showFieldError('leadEmail', 'Email is required');
+    hasErrors = true;
+  } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    showFieldError('leadEmail', 'Please provide a valid email address');
+    hasErrors = true;
+  }
+
+  if (value && (isNaN(value) || parseFloat(value) < 0)) {
+    showFieldError('leadValue', 'Value must be a positive number');
+    hasErrors = true;
+  }
+
+  if (hasErrors) {
+    return;
+  }
+
+  const formData = new FormData(leadForm);
+
+  // Helper to get value or undefined for empty strings
+  const getVal = (key) => {
+    const val = formData.get(key);
+    return val && val.trim() ? val.trim() : undefined;
+  };
+
+  const data = {
+    name: getVal('name'),
+    email: getVal('email'),
+    phone: getVal('phone'),
+    company: getVal('company'),
+    value: getVal('value') ? parseFloat(getVal('value')) : undefined,
+    source: getVal('source'),
+    tags: getVal('tags'),
+    notes: getVal('notes')
+  };
+
+  console.log('Form data being sent:', data);
+
+  const leadId = getVal('id');
+  const stageId = getVal('stage');
+
+  if (leadId) {
+    updateLead(leadId, data);
+  } else {
+    createLead(data, stageId);
+  }
+
+  closeModal();
+}
+
+function showFieldError(fieldId, message) {
+  const field = document.getElementById(fieldId);
+  if (!field) return;
+
+  field.style.borderColor = '#dc2626';
+  field.style.boxShadow = '0 0 0 3px rgba(220, 38, 38, 0.2)';
+
+  // Remove existing error message
+  const existingError = field.parentNode.querySelector('.field-error');
+  if (existingError) existingError.remove();
+
+  const errorEl = document.createElement('span');
+  errorEl.className = 'field-error';
+  errorEl.style.cssText = 'color: #dc2626; font-size: 12px; margin-top: 4px; display: block;';
+  errorEl.textContent = message;
+  field.parentNode.appendChild(errorEl);
+}
+
+function clearFieldErrors() {
+  document.querySelectorAll('.field-error').forEach(el => el.remove());
+  document.querySelectorAll('.form-input, .form-select, .form-textarea').forEach(el => {
+    el.style.borderColor = '';
+    el.style.boxShadow = '';
+  });
+}
+
+function confirmDelete() {
+  if (leadToDelete) {
+    deleteLead(leadToDelete);
+    closeDeleteModal();
+  }
+}
+
+// ==================== UTILITIES ====================
+function formatCurrency(value) {
+  if (value >= 1000000) {
+    return '$' + (value / 1000000).toFixed(1) + 'M';
+  }
+  if (value >= 1000) {
+    return '$' + (value / 1000).toFixed(1) + 'K';
+  }
+  return '$' + value.toLocaleString();
+}
+
+function formatRelativeTime(timestamp) {
+  const now = Date.now();
+  const diff = now - timestamp;
+  const seconds = Math.floor(diff / 1000);
+  const minutes = Math.floor(seconds / 60);
+  const hours = Math.floor(minutes / 60);
+  const days = Math.floor(hours / 24);
+
+  if (days > 0) return `${days}d ago`;
+  if (hours > 0) return `${hours}h ago`;
+  if (minutes > 0) return `${minutes}m ago`;
+  return 'Just now';
+}
+
+function escapeHtml(text) {
+  const div = document.createElement('div');
+  div.textContent = text;
+  return div.innerHTML;
+}
+
+// ==================== API INTEGRATION (Placeholder) ====================
+/*
+async function apiCreateLead(lead) {
+  try {
+    const response = await fetch('/api/leads', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(lead)
+    });
+    if (!response.ok) throw new Error('Failed to create lead');
+    const saved = await response.json();
+    // Update local lead with server ID
+    const idx = leads.findIndex(l => l.id === lead.id);
+    if (idx !== -1) leads[idx] = saved;
+  } catch (e) {
+    console.error('API create failed:', e);
+    // Could show toast notification
+  }
+}
+
+async function apiUpdateLead(leadId, data) {
+  try {
+    const response = await fetch(`/api/leads/${leadId}`, {
+      method: 'PATCH',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(data)
+    });
+    if (!response.ok) throw new Error('Failed to update lead');
+  } catch (e) {
+    console.error('API update failed:', e);
+  }
+}
+
+async function apiDeleteLead(leadId) {
+  try {
+    const response = await fetch(`/api/leads/${leadId}`, {
+      method: 'DELETE'
+    });
+    if (!response.ok) throw new Error('Failed to delete lead');
+  } catch (e) {
+    console.error('API delete failed:', e);
+  }
+}
+*/
+
+// ==================== EXPORT FOR DEBUGGING ====================
+window.leadsPipeline = {
+  getLeads: () => leads,
+  addLead: (data, stage) => createLead(data, stage),
+  updateLead,
+  deleteLead,
+  moveLead,
+  STAGES
+};
+</script>
+</body>
+</html>

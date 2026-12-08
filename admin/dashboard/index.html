@@ -1,0 +1,474 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Leads Dashboard</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background: #f6f7fb;
+  color: #171923;
+  padding: 40px 24px;
+}
+
+.dashboard {
+  max-width: 1100px;
+  margin: auto;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 32px;
+}
+
+.header h1 {
+  font-size: 25px;
+  font-weight: 700;
+  letter-spacing: -0.8px;
+}
+
+.header p {
+  color: #85899a;
+  font-size: 13px;
+  margin-top: 6px;
+}
+
+.period {
+  background: white;
+  border: 1px solid #e7e8ef;
+  padding: 10px 15px;
+  border-radius: 9px;
+  color: #555b6e;
+  font-size: 13px;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 18px;
+  margin-bottom: 22px;
+}
+
+.stat-card, .chart-card {
+  background: white;
+  border: 1px solid #eceef3;
+  border-radius: 14px;
+  padding: 24px;
+}
+
+.stat-label {
+  font-size: 13px;
+  color: #85899a;
+  margin-bottom: 15px;
+}
+
+.stat-value {
+  font-size: 36px;
+  font-weight: 700;
+  letter-spacing: -1.5px;
+}
+
+.stat-bottom {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 12px;
+  font-size: 12px;
+  color: #85899a;
+}
+
+.change {
+  color: #159b68;
+  background: #e9f8f1;
+  padding: 5px 8px;
+  border-radius: 6px;
+  font-weight: 600;
+}
+
+.chart-card {
+  padding: 28px;
+}
+
+.chart-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 35px;
+}
+
+.chart-header h2 {
+  font-size: 17px;
+  font-weight: 650;
+}
+
+.chart-header p {
+  color: #9296a5;
+  font-size: 12px;
+  margin-top: 6px;
+}
+
+.legend {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: #85899a;
+  font-size: 12px;
+}
+
+.legend-dot {
+  width: 9px;
+  height: 9px;
+  background: #635bdb;
+  border-radius: 3px;
+}
+
+.chart {
+  display: flex;
+  height: 260px;
+  position: relative;
+}
+
+.y-axis {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding-bottom: 29px;
+  color: #a0a3af;
+  font-size: 11px;
+  width: 35px;
+}
+
+.chart-area {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+}
+
+.grid-lines {
+  position: absolute;
+  inset: 0 0 29px 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  pointer-events: none;
+}
+
+.grid-line {
+  border-top: 1px dashed #eceef3;
+  width: 100%;
+}
+
+.bars {
+  flex: 1;
+  display: flex;
+  justify-content: space-around;
+  align-items: flex-end;
+  position: relative;
+  z-index: 1;
+  gap: 12px;
+  padding: 0 8px 29px;
+}
+
+.bar-group {
+  flex: 1;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: center;
+  position: relative;
+}
+
+.bar {
+  width: min(42px, 75%);
+  background: #deddf8;
+  border-radius: 6px 6px 2px 2px;
+  min-height: 3px;
+  transition: height .5s ease, background .2s;
+  cursor: pointer;
+  position: relative;
+}
+
+.bar:hover, .bar.active {
+  background: #635bdb;
+}
+
+.bar:hover::after {
+  content: attr(data-value) " leads";
+  position: absolute;
+  bottom: calc(100% + 9px);
+  left: 50%;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  background: #202234;
+  color: white;
+  font-size: 11px;
+  padding: 7px 10px;
+  border-radius: 6px;
+}
+
+.month {
+  position: absolute;
+  top: calc(100% + 10px);
+  font-size: 11px;
+  color: #9296a5;
+  white-space: nowrap;
+}
+
+.chart-footer {
+  border-top: 1px solid #eff0f4;
+  margin-top: 20px;
+  padding-top: 18px;
+  display: flex;
+  justify-content: space-between;
+  color: #9296a5;
+  font-size: 12px;
+}
+
+.chart-footer strong {
+  color: #171923;
+}
+
+@media(max-width: 600px) {
+  body {
+    padding: 25px 14px;
+  }
+
+  .header {
+    gap: 15px;
+    align-items: flex-start;
+  }
+
+  .header h1 {
+    font-size: 21px;
+  }
+
+  .period {
+    font-size: 11px;
+  }
+
+  .stats {
+    grid-template-columns: 1fr;
+  }
+
+  .chart-card {
+    padding: 20px 14px;
+  }
+
+  .chart {
+    height: 230px;
+  }
+
+  .bars {
+    gap: 5px;
+    padding-left: 3px;
+    padding-right: 3px;
+  }
+
+  .bar {
+    width: 65%;
+  }
+
+  .month {
+    font-size: 10px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="dashboard">
+
+  <div class="header">
+    <div>
+      <h1>Leads Overview</h1>
+      <p>Track your lead generation performance</p>
+    </div>
+    <div class="period">January – December 2026</div>
+  </div>
+
+  <div class="stats">
+
+    <div class="stat-card">
+      <div class="stat-label">Total Leads</div>
+      <div class="stat-value" id="totalLeads">0</div>
+      <div class="stat-bottom">
+        <span class="change" id="yearChange">↑ 0%</span>
+        <span>compared to previous month</span>
+      </div>
+    </div>
+
+    <div class="stat-card">
+      <div class="stat-label">Monthly Average</div>
+      <div class="stat-value" id="averageLeads">0</div>
+      <div class="stat-bottom">
+        <span>Average leads generated per month</span>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="chart-card">
+
+    <div class="chart-header">
+      <div>
+        <h2>Monthly Lead Generation</h2>
+        <p>Compare leads generated month over month</p>
+      </div>
+
+      <div class="legend">
+        <span class="legend-dot"></span>
+        Leads
+      </div>
+    </div>
+
+    <div class="chart">
+
+      <div class="y-axis" id="yAxis"></div>
+
+      <div class="chart-area">
+
+        <div class="grid-lines">
+          <div class="grid-line"></div>
+          <div class="grid-line"></div>
+          <div class="grid-line"></div>
+          <div class="grid-line"></div>
+          <div class="grid-line"></div>
+        </div>
+
+        <div class="bars" id="bars"></div>
+
+      </div>
+    </div>
+
+    <div class="chart-footer">
+      <span>Best performing month: <strong id="bestMonth">-</strong></span>
+      <span>Latest month: <strong id="latestMonth">-</strong></span>
+    </div>
+
+  </div>
+
+</div>
+
+<script>
+
+// MOCK DATA - Replace with actual lead counts
+const monthlyData = [
+  { month: "Jan", leads: 85 },
+  { month: "Feb", leads: 112 },
+  { month: "Mar", leads: 98 },
+  { month: "Apr", leads: 145 },
+  { month: "May", leads: 132 },
+  { month: "Jun", leads: 178 },
+  { month: "Jul", leads: 156 },
+  { month: "Aug", leads: 205 },
+  { month: "Sep", leads: 189 },
+  { month: "Oct", leads: 240 },
+  { month: "Nov", leads: 218 },
+  { month: "Dec", leads: 285 }
+];
+
+function renderDashboard() {
+
+  const total = monthlyData.reduce(
+    (sum, item) => sum + item.leads, 0
+  );
+
+  const average = Math.round(total / monthlyData.length);
+
+  document.getElementById("totalLeads").textContent =
+    total.toLocaleString();
+
+  document.getElementById("averageLeads").textContent =
+    average.toLocaleString();
+
+  const maxLeads = Math.ceil(
+    Math.max(...monthlyData.map(d => d.leads)) / 50
+  ) * 50;
+
+  // Y Axis
+  const yAxis = document.getElementById("yAxis");
+  yAxis.innerHTML = "";
+
+  for (let i = 4; i >= 0; i--) {
+    const value = Math.round(maxLeads * i / 4);
+    yAxis.innerHTML += `<span>${value}</span>`;
+  }
+
+  // Bars
+  const bars = document.getElementById("bars");
+  bars.innerHTML = "";
+
+  monthlyData.forEach((item, index) => {
+
+    const height = (item.leads / maxLeads) * 100;
+
+    const bar = document.createElement("div");
+    bar.className = "bar-group";
+
+    const barElement = document.createElement("div");
+    barElement.className =
+      "bar" + (index === monthlyData.length - 1 ? " active" : "");
+
+    barElement.style.height = height + "%";
+    barElement.dataset.value = item.leads;
+
+    const month = document.createElement("span");
+    month.className = "month";
+    month.textContent = item.month;
+
+    bar.appendChild(barElement);
+    bar.appendChild(month);
+    bars.appendChild(bar);
+
+  });
+
+  // Month over month comparison
+  const latest = monthlyData[monthlyData.length - 1];
+  const previous = monthlyData[monthlyData.length - 2];
+
+  const percentage = ((latest.leads - previous.leads) /
+    previous.leads) * 100;
+
+  const changeElement = document.getElementById("yearChange");
+
+  changeElement.textContent =
+    `${percentage >= 0 ? "↑" : "↓"} ${Math.abs(percentage).toFixed(1)}%`;
+
+  if (percentage < 0) {
+    changeElement.style.color = "#d94b4b";
+    changeElement.style.background = "#fff0f0";
+  }
+
+  // Best performing month
+  const best = monthlyData.reduce((a, b) =>
+    a.leads > b.leads ? a : b
+  );
+
+  document.getElementById("bestMonth").textContent =
+    `${best.month} (${best.leads} leads)`;
+
+  document.getElementById("latestMonth").textContent =
+    `${latest.month} (${latest.leads} leads)`;
+
+}
+
+renderDashboard();
+
+</script>
+
+</body>
+</html>
