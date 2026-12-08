@@ -2,13 +2,14 @@
   "buildCommand": "echo 'No build step required'",
   "devCommand": "npm run dev",
   "installCommand": "npm install",
-  "framework": null,
+  "framework": "none",
   "regions": ["iad1"],
   "functions": {
     "api/**/*.js": {
       "maxDuration": 30
     }
   },
+  "outputDirectory": ".",
   "routes": [
     {
       "src": "/api/(.*)",
