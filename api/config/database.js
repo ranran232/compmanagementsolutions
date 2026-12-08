@@ -12,9 +12,13 @@ const connectDB = async () => {
 
   try {
     const uri = process.env.MONGODB_URI;
+    console.log('MONGODB_URI check:', {
+      exists: !!uri,
+      prefix: uri?.substring(0, 20),
+      allEnvKeys: Object.keys(process.env).filter(k => k.includes('MONGO') || k.includes('MONGODB'))
+    });
+
     if (!uri) {
-      console.error('MONGODB_URI not set in environment variables');
-      console.error('Available env vars:', Object.keys(process.env).filter(k => k.includes('MONGO')));
       throw new Error('MONGODB_URI is not defined in environment variables');
     }
 
