@@ -24,9 +24,6 @@ app.use(cors({
 app.use(express.json({ limit: '10kb' }));
 app.use(express.urlencoded({ extended: true, limit: '10kb' }));
 
-// Serve static files from project root
-app.use(express.static(projectRoot));
-
 // Request logging
 app.use((req, res, next) => {
   console.log(`${new Date().toISOString()} - ${req.method} ${req.path}`);
@@ -42,12 +39,17 @@ app.get('/api/health', (req, res) => {
   });
 });
 
-// API Routes
+// API Routes - MUST be registered BEFORE any catch-all routes
 app.use('/api/contacts', contactRoutes);
 app.use('/api/consultations', consultationRoutes);
 
+// Serve static files from project root
+app.use(express.static(projectRoot));
+
 // SPA fallback - serve index.html for non-API routes
+// This must come AFTER all API routes
 app.get('*', (req, res, next) => {
+  // Skip API routes - let them be handled by the 404 handler below
   if (req.path.startsWith('/api/')) {
     return next();
   }
@@ -66,8 +68,9 @@ app.get('*', (req, res, next) => {
   res.sendFile(path.join(projectRoot, 'index.html'));
 });
 
-// 404 handler for API
+// 404 handler for API routes (catches any unmatched /api/* routes)
 app.use('/api/*', (req, res) => {
+  console.log(`API 404: ${req.method} ${req.path}`);
   res.status(404).json({
     success: false,
     error: {

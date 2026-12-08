@@ -1133,6 +1133,17 @@ const API_BASE = '/api/contacts';
 async function loadLeads() {
   try {
     const response = await fetch(`${API_BASE}?limit=500`);
+
+    // Check if response is JSON
+    const contentType = response.headers.get('content-type');
+    if (!contentType || !contentType.includes('application/json')) {
+      console.error('API returned non-JSON response:', contentType);
+      leads = [];
+      renderPipeline();
+      updateStats();
+      return;
+    }
+
     const result = await response.json();
 
     if (result.success && result.data) {
