@@ -13,9 +13,12 @@ const connectDB = async () => {
   try {
     const uri = process.env.MONGODB_URI;
     if (!uri) {
+      console.error('MONGODB_URI not set in environment variables');
+      console.error('Available env vars:', Object.keys(process.env).filter(k => k.includes('MONGO')));
       throw new Error('MONGODB_URI is not defined in environment variables');
     }
 
+    console.log('Connecting to MongoDB...');
     const conn = await mongoose.connect(uri, {
       dbName: 'compmanagement',
       maxPoolSize: 10,
@@ -29,7 +32,7 @@ const connectDB = async () => {
     return conn;
   } catch (error) {
     console.error('Database connection error:', error.message);
-    throw error; // Don't exit - let the handler catch it
+    throw error;
   }
 };
 
