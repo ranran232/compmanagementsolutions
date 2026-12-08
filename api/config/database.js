@@ -3,7 +3,13 @@ import dotenv from 'dotenv';
 
 dotenv.config();
 
+let cachedConnection = null;
+
 const connectDB = async () => {
+  if (cachedConnection && mongoose.connection.readyState === 1) {
+    return cachedConnection;
+  }
+
   try {
     const uri = process.env.MONGODB_URI;
     if (!uri) {
@@ -15,13 +21,15 @@ const connectDB = async () => {
       maxPoolSize: 10,
       serverSelectionTimeoutMS: 5000,
       socketTimeoutMS: 45000,
+      bufferCommands: false,
     });
 
+    cachedConnection = conn;
     console.log(`MongoDB Connected: ${conn.connection.host}`);
     return conn;
   } catch (error) {
     console.error('Database connection error:', error.message);
-    process.exit(1);
+    throw error; // Don't exit - let the handler catch it
   }
 };
 
