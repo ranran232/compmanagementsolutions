@@ -7,14 +7,40 @@ export default async function handler(req, res) {
     return res.status(200).end();
   }
 
-  const hasMongoUri = !!process.env.MONGODB_URI;
-  const mongoUriPrefix = process.env.MONGODB_URI?.substring(0, 20) || 'NOT_SET';
+  const uri = process.env.MONGODB_URI;
+  const hasUri = !!uri;
+  const prefix = uri?.substring(0, 20) || 'NOT_SET';
+
+  // Try to connect with a timeout
+  let connStatus = 'not_attempted';
+  let connError = null;
+
+  try {
+    const mongoose = await import('mongoose');
+    if (process.env.MONGODB_URI) {
+      await mongoose.default.connect(process.env.MONGODB_URI, {
+        dbName: 'compmanagement',
+        serverSelectionTimeoutMS: 3000,
+        bufferCommands: false,
+      });
+      connStatus = 'connected';
+      await mongoose.default.disconnect();
+    } else {
+      connStatus = 'no_uri';
+    }
+  } catch (e) {
+    connStatus = 'failed';
+    connError = e.message;
+  }
 
   return res.status(200).json({
     success: true,
-    hasMongoUri,
-    mongoUriPrefix,
-    nodeEnv: process.env.NODE_ENV,
+    hasMongoUri: !!process.env.MONGODB_URI,
+    mongoUriPrefix: process.env.MONGODB_URI?.substring(0, 20) || 'NOT_SET',
+    connStatus,
+    connError,
     vercelEnv: process.env.VERCEL_ENV,
+    nodeEnv: process.env.NODE_ENV,
+    timestamp: new Date().toISOString()
   });
 }
