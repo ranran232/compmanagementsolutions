@@ -19,7 +19,7 @@ const withErrorHandling = (handler) => async (req, res) => {
     if (!res.writableEnded) {
       return res.status(500).json({
         success: false,
-        error: { code: 'SERVER_ERROR', message: 'Internal server error', detail: error.message }
+        error: { code: 'SERVER_ERROR', message: 'Internal server error', detail: error.message, stack: error.stack }
       });
     }
   }
@@ -27,12 +27,14 @@ const withErrorHandling = (handler) => async (req, res) => {
 
 const handler = async (req, res) => {
   try {
+    console.log('Connecting to database...');
     await connectDB();
+    console.log('Database connected successfully');
   } catch (error) {
     console.error('Database connection failed:', error);
     return res.status(500).json({
       success: false,
-      error: { code: 'DB_CONNECTION_FAILED', message: 'Database connection failed', detail: error.message }
+      error: { code: 'DB_CONNECTION_FAILED', message: 'Database connection failed', detail: error.message, stack: error.stack }
     });
   }
 
@@ -76,7 +78,7 @@ const handler = async (req, res) => {
       console.error('Error fetching contacts:', error);
       return res.status(500).json({
         success: false,
-        error: { code: 'SERVER_ERROR', message: 'Failed to fetch contacts', detail: error.message }
+        error: { code: 'SERVER_ERROR', message: 'Failed to fetch contacts', detail: error.message, stack: error.stack }
       });
     }
   }
@@ -124,7 +126,7 @@ const handler = async (req, res) => {
       }
       return res.status(500).json({
         success: false,
-        error: { code: 'SERVER_ERROR', message: 'Failed to process your request', detail: error.message }
+        error: { code: 'SERVER_ERROR', message: 'Failed to process your request', detail: error.message, stack: error.stack }
       });
     }
   }
