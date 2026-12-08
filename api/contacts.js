@@ -1,6 +1,6 @@
-import connectDB from '../config/database.js';
-import Contact from '../models/Contact.js';
-import { validateContact } from '../_validation.js';
+import connectDB from './config/database.js';
+import Contact from './models/Contact.js';
+import { validateContact } from './_validation.js';
 
 // Wrapper to ensure all responses are JSON
 const withErrorHandling = (handler) => async (req, res) => {

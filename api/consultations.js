@@ -1,5 +1,5 @@
-import connectDB from '../../config/database.js';
-import Contact from '../../models/Contact.js';
+import connectDB from '../config/database.js';
+import Contact from '../models/Contact.js';
 
 const withErrorHandling = (handler) => async (req, res) => {
   res.setHeader('Access-Control-Allow-Origin', '*');
