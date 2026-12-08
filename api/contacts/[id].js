@@ -1,7 +1,6 @@
-import connectDB from '../../../api/config/database.js';
-import Contact from '../../../api/models/Contact.js';
+import connectDB from '../../api/config/database.js';
+import Contact from '../../api/models/Contact.js';
 
-// Wrapper to ensure all responses are JSON
 const withErrorHandling = (handler) => async (req, res) => {
   res.setHeader('Access-Control-Allow-Origin', '*');
   res.setHeader('Access-Control-Allow-Methods', 'GET, PATCH, PUT, DELETE, OPTIONS');

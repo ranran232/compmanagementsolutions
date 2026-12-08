@@ -1,10 +1,9 @@
-import connectDB from '../../api/config/database.js';
-import Contact from '../../api/models/Contact.js';
-import { validateContact } from '../_validation.js';
+import connectDB from './api/config/database.js';
+import Contact from './api/models/Contact.js';
+import { validateContact } from './_validation.js';
 
 // Wrapper to ensure all responses are JSON
 const withErrorHandling = (handler) => async (req, res) => {
-  // Set CORS headers first
   res.setHeader('Access-Control-Allow-Origin', '*');
   res.setHeader('Access-Control-Allow-Methods', 'GET, POST, OPTIONS');
   res.setHeader('Access-Control-Allow-Headers', 'Content-Type');
