@@ -1,5 +1,5 @@
-import connectDB from '../api/config/database.js';
-import Contact from '../api/models/Contact.js';
+import connectDB from '../config/database.js';
+import Contact from '../models/Contact.js';
 import { validateContact } from '../_validation.js';
 
 // Wrapper to ensure all responses are JSON
