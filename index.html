@@ -3471,6 +3471,11 @@ linear-gradient(
               var data = await response.json();
 
               if (response.ok && data.success) {
+                window.dataLayer = window.dataLayer || [];
+              window.dataLayer.push({
+                event: 'generate_lead',
+                form_name: 'Contact Form',
+              });
                 // Hide form with animation
                 form.classList.add('hiding');
                 // Show success state after form hides
