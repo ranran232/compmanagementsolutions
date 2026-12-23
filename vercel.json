@@ -11,14 +11,6 @@
   "outputDirectory": ".",
   "routes": [
     {
-      "src": "/api/(.*)",
-      "dest": "/api/index.js"
-    },
-    {
-      "src": "/admin/leads/(.*)",
-      "dest": "/admin/leads/$1"
-    },
-    {
       "src": "/admin/login",
       "dest": "/admin/login/index.html"
     },
