@@ -5,8 +5,7 @@
   "regions": ["iad1"],
   "functions": {
     "api/index.js": {
-      "maxDuration": 30,
-      "runtime": "nodejs18.x"
+      "maxDuration": 30
     }
   },
   "outputDirectory": ".",
