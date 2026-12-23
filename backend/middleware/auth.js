@@ -3,12 +3,10 @@ import jwt from 'jsonwebtoken';
 const JWT_SECRET = process.env.JWT_SECRET || 'comp-management-secret-change-in-production';
 
 function getTokenFromReq(req) {
-  // Authorization header (Bearer)
   const authHeader = req.headers['authorization'];
   if (authHeader && authHeader.startsWith('Bearer ')) {
     return authHeader.split(' ')[1];
   }
-  // httpOnly cookie (manual parse, no cookie-parser dependency)
   const cookieHeader = req.headers.cookie || '';
   const match = cookieHeader.match(/(?:^|;\s*)token=([^;]+)/);
   return match ? match[1] : null;

@@ -75,7 +75,6 @@ const validateLeadUpdate = [
     .optional()
     .custom((value) => {
       if (value === undefined || value === null || value === '') return true;
-      // Accept both comma-separated string and array
       if (typeof value === 'string') {
         const tags = value.split(',').map(t => t.trim()).filter(Boolean);
         if (tags.some(t => t.length > 50)) {
@@ -109,7 +108,6 @@ const validateLeadUpdate = [
 // POST /api/contacts - Submit general contact form (homepage)
 router.post('/', validateContact, async (req, res) => {
   try {
-    // Check validation results
     const errors = validationResult(req);
     if (!errors.isEmpty()) {
       return res.status(400).json({
@@ -124,14 +122,13 @@ router.post('/', validateContact, async (req, res) => {
 
     const { firstName, lastName, email, phone, message } = req.body;
 
-    // Create contact record with "general" tag
     const contact = await Contact.create({
       firstName,
       lastName,
       email,
       phone,
       message,
-      tag: 'general',  // Tag to identify general leads
+      tag: 'general',
       source: 'homepage',
       ipAddress: req.ip || req.connection?.remoteAddress,
       userAgent: req.get('User-Agent')
@@ -231,26 +228,14 @@ router.post('/admin', validateAdminLead, async (req, res) => {
       });
     }
 
-    const {
-      name,
-      email,
-      phone,
-      company,
-      value,
-      source,
-      tags,
-      notes
-    } = req.body;
+    const { name, email, phone, company, value, source, tags, notes } = req.body;
 
-    // Split name into firstName and lastName
     const nameParts = name.trim().split(' ');
     const firstName = nameParts[0] || '';
-    const lastName = nameParts.slice(1).join(' ') || nameParts[0] || ''; // Use first name if no last name
+    const lastName = nameParts.slice(1).join(' ') || nameParts[0] || '';
 
-    // Parse tags
     const tagArray = tags ? tags.split(',').map(t => t.trim()).filter(Boolean) : [];
 
-    // Check for existing lead by email or phone
     const query = { $or: [] };
     if (email) query.$or.push({ email: email.toLowerCase() });
     if (phone) query.$or.push({ phone });
@@ -263,7 +248,6 @@ router.post('/admin', validateAdminLead, async (req, res) => {
     }
 
     if (contact) {
-      // Update existing lead
       contact.firstName = firstName;
       contact.lastName = lastName;
       if (email) contact.email = email.toLowerCase();
@@ -286,7 +270,6 @@ router.post('/admin', validateAdminLead, async (req, res) => {
 
       console.log(`Existing lead updated: ${contact.firstName} ${contact.lastName} (${contact.email})`);
     } else {
-      // Create new lead
       isNew = true;
       contact = await Contact.create({
         firstName,
@@ -530,7 +513,6 @@ router.put('/:id', validateLeadUpdate, async (req, res) => {
 
     const updateData = {};
 
-    // Split name into firstName and lastName if provided
     if (name) {
       const nameParts = name.trim().split(' ');
       updateData.firstName = nameParts[0] || '';
@@ -547,7 +529,6 @@ router.put('/:id', validateLeadUpdate, async (req, res) => {
     if (stage !== undefined) updateData.stage = stage;
     if (status !== undefined) updateData.status = status;
 
-    // Also update assistance array if tags changed (for probate leads)
     if (tags !== undefined) {
       updateData.assistance = tags;
     }

@@ -4,7 +4,6 @@ import Contact from '../models/Contact.js';
 
 const router = express.Router();
 
-// Validation middleware for consultation/probate leads
 const validateConsultation = [
   body('firstName')
     .trim()
@@ -77,10 +76,8 @@ const validateConsultation = [
     }),
 ];
 
-// POST /api/consultations - Submit consultation form (stored as Contact with "probate lead" tag)
 router.post('/', validateConsultation, async (req, res) => {
   try {
-    // Check validation results
     const errors = validationResult(req);
     if (!errors.isEmpty()) {
       return res.status(400).json({
@@ -107,7 +104,6 @@ router.post('/', validateConsultation, async (req, res) => {
       optIn
     } = req.body;
 
-    // Create contact record with "probate lead" tag
     const contact = await Contact.create({
       firstName,
       lastName,
@@ -120,7 +116,7 @@ router.post('/', validateConsultation, async (req, res) => {
       assistance: assistance || [],
       message: message || '',
       optIn,
-      tag: 'probate lead',  // Tag to identify probate leads
+      tag: 'probate lead',
       source: 'probate',
       ipAddress: req.ip || req.connection?.remoteAddress,
       userAgent: req.get('User-Agent')
@@ -160,7 +156,6 @@ router.post('/', validateConsultation, async (req, res) => {
   }
 });
 
-// GET /api/consultations - Get all probate leads (filtered by tag)
 router.get('/', async (req, res) => {
   try {
     const page = parseInt(req.query.page) || 1;
@@ -202,7 +197,6 @@ router.get('/', async (req, res) => {
   }
 });
 
-// GET /api/consultations/:id - Get single probate lead
 router.get('/:id', async (req, res) => {
   try {
     const contact = await Contact.findOne({ _id: req.params.id, tag: 'probate lead' }).lean();
@@ -233,7 +227,6 @@ router.get('/:id', async (req, res) => {
   }
 });
 
-// PATCH /api/consultations/:id - Update probate lead
 router.patch('/:id', async (req, res) => {
   try {
     const { status, notes } = req.body;

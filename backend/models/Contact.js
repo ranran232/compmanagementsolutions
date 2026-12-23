@@ -1,7 +1,6 @@
 import mongoose from 'mongoose';
 
 const contactSchema = new mongoose.Schema({
-  // Common fields
   firstName: {
     type: String,
     required: true,
@@ -26,23 +25,17 @@ const contactSchema = new mongoose.Schema({
     trim: true,
     maxlength: 3000
   },
-
-  // Tag to identify lead type
   tag: {
     type: String,
     required: true,
     enum: ['general', 'probate lead'],
     default: 'general'
   },
-
-  // Pipeline stage (for Kanban board)
   stage: {
     type: String,
     enum: ['new', 'contacted', 'booked', 'won', 'lost'],
     default: 'new'
   },
-
-  // Optional fields for consultation/probate leads
   phone: {
     type: String,
     trim: true,
@@ -82,8 +75,6 @@ const contactSchema = new mongoose.Schema({
     type: Boolean,
     default: false
   },
-
-  // Metadata
   source: {
     type: String,
     default: 'homepage',
@@ -109,7 +100,6 @@ const contactSchema = new mongoose.Schema({
   timestamps: true
 });
 
-// Indexes for querying
 contactSchema.index({ createdAt: -1 });
 contactSchema.index({ email: 1 });
 contactSchema.index({ tag: 1 });

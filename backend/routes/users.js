@@ -4,7 +4,6 @@ import User from '../models/User.js';
 
 const router = express.Router();
 
-// Validation middleware for creating a user
 const validateCreateUser = [
   body('name')
     .trim()
@@ -34,7 +33,6 @@ const validateCreateUser = [
     .withMessage('Password must be at least 6 characters')
 ];
 
-// Validation middleware for updating a user
 const validateUpdateUser = [
   param('id').isMongoId().withMessage('Invalid user ID'),
   body('name')
@@ -62,7 +60,6 @@ const validateUpdateUser = [
     .withMessage('Password must be at least 6 characters')
 ];
 
-// GET /api/users - List users with pagination, search and filters
 router.get('/', async (req, res) => {
   try {
     const page = parseInt(req.query.page) || 1;
@@ -113,7 +110,6 @@ router.get('/', async (req, res) => {
   }
 });
 
-// POST /api/users - Create a user
 router.post('/', validateCreateUser, async (req, res) => {
   try {
     const errors = validationResult(req);
@@ -130,7 +126,6 @@ router.post('/', validateCreateUser, async (req, res) => {
 
     const { name, email, role, status, password } = req.body;
 
-    // Check for existing user by email
     const existingUser = await User.findOne({ email: email.toLowerCase() });
     if (existingUser) {
       return res.status(409).json({
@@ -194,7 +189,6 @@ router.post('/', validateCreateUser, async (req, res) => {
   }
 });
 
-// PUT /api/users/:id - Update a user
 router.put('/:id', validateUpdateUser, async (req, res) => {
   try {
     const errors = validationResult(req);
@@ -211,7 +205,6 @@ router.put('/:id', validateUpdateUser, async (req, res) => {
 
     const { name, email, role, status, password } = req.body;
 
-    // Check email uniqueness when changing email
     if (email) {
       const existingUser = await User.findOne({
         email: email.toLowerCase(),
@@ -291,7 +284,6 @@ router.put('/:id', validateUpdateUser, async (req, res) => {
   }
 });
 
-// DELETE /api/users/:id - Delete a user
 router.delete('/:id', async (req, res) => {
   try {
     if (!req.params.id.match(/^[0-9a-fA-F]{24}$/)) {

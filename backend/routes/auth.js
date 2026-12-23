@@ -5,7 +5,6 @@ import { authenticateToken, generateToken } from '../middleware/auth.js';
 
 const router = express.Router();
 
-// Validation for login
 const validateLogin = [
   body('email')
     .trim()
@@ -19,7 +18,6 @@ const validateLogin = [
     .withMessage('Password is required')
 ];
 
-// POST /api/auth/login - Authenticate user and return token
 router.post('/login', validateLogin, async (req, res) => {
   try {
     const errors = validationResult(req);
@@ -36,7 +34,6 @@ router.post('/login', validateLogin, async (req, res) => {
 
     const { email, password } = req.body;
 
-    // Find user by email (+include password hash for comparison)
     const user = await User.findOne({ email: email.toLowerCase() }).select('+password');
     if (!user) {
       return res.status(401).json({
@@ -48,7 +45,6 @@ router.post('/login', validateLogin, async (req, res) => {
       });
     }
 
-    // Check password
     const isMatch = await user.comparePassword(password);
     if (!isMatch) {
       return res.status(401).json({
@@ -60,7 +56,6 @@ router.post('/login', validateLogin, async (req, res) => {
       });
     }
 
-    // Check account status
     if (user.status !== 'active') {
       return res.status(403).json({
         success: false,
@@ -73,12 +68,11 @@ router.post('/login', validateLogin, async (req, res) => {
 
     const token = generateToken(user);
 
-    // Set httpOnly cookie
     res.cookie('token', token, {
       httpOnly: true,
       secure: process.env.NODE_ENV === 'production',
       sameSite: 'lax',
-      maxAge: 7 * 24 * 60 * 60 * 1000 // 7 days
+      maxAge: 7 * 24 * 60 * 60 * 1000
     });
 
     console.log(`User logged in: ${user.name} (${user.email})`);
@@ -109,7 +103,6 @@ router.post('/login', validateLogin, async (req, res) => {
   }
 });
 
-// POST /api/auth/logout - Clear token cookie
 router.post('/logout', (req, res) => {
   res.clearCookie('token');
   res.json({
@@ -118,7 +111,6 @@ router.post('/logout', (req, res) => {
   });
 });
 
-// GET /api/auth/me - Get current authenticated user
 router.get('/me', authenticateToken, async (req, res) => {
   try {
     const user = await User.findById(req.user.id).select('-password');

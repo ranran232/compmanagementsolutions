@@ -4,7 +4,7 @@
   "installCommand": "npm install",
   "regions": ["iad1"],
   "functions": {
-    "api/**/*.js": {
+    "api/index.js": {
       "maxDuration": 30
     }
   },
@@ -12,7 +12,7 @@
   "routes": [
     {
       "src": "/api/(.*)",
-      "dest": "/api/$1"
+      "dest": "/api/index.js"
     },
     {
       "src": "/admin/leads/(.*)",
@@ -27,8 +27,16 @@
       "dest": "/probate/$1"
     },
     {
+      "src": "/privacy/(.*)",
+      "dest": "/privacy/$1"
+    },
+    {
+      "src": "/terms/(.*)",
+      "dest": "/terms/$1"
+    },
+    {
       "src": "/(.*)",
-      "dest": "/$1"
+      "dest": "/index.html"
     }
   ],
   "headers": [
