@@ -297,7 +297,10 @@ body {
       <h1>Leads Overview</h1>
       <p>Track your lead generation performance</p>
     </div>
-    <div class="period">January – December 2026</div>
+    <div class="header-right" style="display: flex; align-items: center; gap: 12px;">
+      <div class="period">January – December 2026</div>
+      <button class="btn btn-primary btn-sm" id="logoutBtn">Log out</button>
+    </div>
   </div>
 
   <div class="stats">
@@ -465,6 +468,33 @@ function renderDashboard() {
     `${latest.month} (${latest.leads} leads)`;
 
 }
+
+// Auth check - redirect to login if not authenticated
+fetch('/api/auth/me', {
+  method: 'GET',
+  credentials: 'include'
+})
+  .then(async res => {
+    if (!res.ok) {
+      window.location.href = '/admin/login/';
+    }
+  })
+  .catch(() => {
+    window.location.href = '/admin/login/';
+  });
+
+document.getElementById('logoutBtn').addEventListener('click', async () => {
+  try {
+    await fetch('/api/auth/logout', {
+      method: 'POST',
+      credentials: 'include'
+    });
+  } catch (e) {
+    console.error('Logout error:', e);
+  } finally {
+    window.location.href = '/admin/login/';
+  }
+});
 
 renderDashboard();
 

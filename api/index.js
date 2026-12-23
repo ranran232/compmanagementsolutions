@@ -1,11 +1,15 @@
 import express from 'express';
 import cors from 'cors';
 import dotenv from 'dotenv';
+import cookieParser from 'cookie-parser';
 import path from 'path';
 import { fileURLToPath } from 'url';
 import connectDB from './config/database.js';
 import contactRoutes from './routes/contacts.js';
 import consultationRoutes from './routes/consultations.js';
+import userRoutes from './routes/users.js';
+import authRoutes from './routes/auth.js';
+import { authenticateToken } from './middleware/auth.js';
 
 dotenv.config();
 
@@ -23,6 +27,7 @@ app.use(cors({
 }));
 app.use(express.json({ limit: '10kb' }));
 app.use(express.urlencoded({ extended: true, limit: '10kb' }));
+app.use(cookieParser());
 
 // Request logging
 app.use((req, res, next) => {
@@ -42,6 +47,8 @@ app.get('/api/health', (req, res) => {
 // API Routes - MUST be registered BEFORE any catch-all routes
 app.use('/api/contacts', contactRoutes);
 app.use('/api/consultations', consultationRoutes);
+app.use('/api/auth', authRoutes);
+app.use('/api/users', authenticateToken, userRoutes);
 
 // Serve static files from project root
 app.use(express.static(projectRoot));
@@ -59,10 +66,16 @@ app.get('*', (req, res, next) => {
   }
   // Serve admin pages
   if (req.path.startsWith('/admin')) {
-    const adminPath = req.path === '/admin' || req.path === '/admin/'
-      ? path.join(projectRoot, 'admin', 'dashboard', 'index.html')
-      : path.join(projectRoot, 'admin', 'leads', 'index.html');
-    return res.sendFile(adminPath);
+    if (req.path === '/admin' || req.path === '/admin/') {
+      return res.sendFile(path.join(projectRoot, 'admin', 'dashboard', 'index.html'));
+    }
+    if (req.path === '/admin/login' || req.path === '/admin/login/') {
+      return res.sendFile(path.join(projectRoot, 'admin', 'login', 'index.html'));
+    }
+    if (req.path === '/admin/users' || req.path === '/admin/users/') {
+      return res.sendFile(path.join(projectRoot, 'admin', 'users', 'index.html'));
+    }
+    return res.sendFile(path.join(projectRoot, 'admin', 'leads', 'index.html'));
   }
   // Default to homepage
   res.sendFile(path.join(projectRoot, 'index.html'));
@@ -104,6 +117,8 @@ const startServer = async () => {
       console.log(`Probate: http://localhost:${PORT}/probate`);
       console.log(`Admin Dashboard: http://localhost:${PORT}/admin`);
       console.log(`Admin Leads: http://localhost:${PORT}/admin/leads`);
+      console.log(`Admin Users: http://localhost:${PORT}/admin/users`);
+      console.log(`Admin Login: http://localhost:${PORT}/admin/login`);
     });
   } catch (error) {
     console.error('Failed to start server:', error);

@@ -906,6 +906,7 @@ body {
           </svg>
           Add Lead
         </button>
+        <button class="btn btn-primary btn-sm" id="logoutBtn">Log out</button>
       </div>
     </div>
   </header>
@@ -1064,6 +1065,20 @@ const deleteConfirm = document.getElementById('deleteConfirm');
 
 // ==================== INITIALIZATION ====================
 document.addEventListener('DOMContentLoaded', () => {
+  // Auth check - redirect to login if not authenticated
+  fetch('/api/auth/me', {
+    method: 'GET',
+    credentials: 'include'
+  })
+    .then(async res => {
+      if (!res.ok) {
+        window.location.href = '/admin/login/';
+      }
+    })
+    .catch(() => {
+      window.location.href = '/admin/login/';
+    });
+
   loadLeads();
   setupEventListeners();
 });
@@ -1089,6 +1104,20 @@ function setupEventListeners() {
 
   // Form submit
   leadForm.addEventListener('submit', handleFormSubmit);
+
+  // Logout
+  document.getElementById('logoutBtn').addEventListener('click', async () => {
+    try {
+      await fetch('/api/auth/logout', {
+        method: 'POST',
+        credentials: 'include'
+      });
+    } catch (e) {
+      console.error('Logout error:', e);
+    } finally {
+      window.location.href = '/admin/login/';
+    }
+  });
 
   // Delete confirm
   deleteConfirm.addEventListener('click', confirmDelete);

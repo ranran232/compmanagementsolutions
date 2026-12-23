@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Log In | Comprehensive Management Solutions</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link
+  href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap"
+  rel="stylesheet">
+<style>
+  :root {
+    --navy-950: #0c1c31;
+    --navy-900: #02296C;
+    --navy-800: #16304f;
+    --navy-700: #24456e;
+    --slate-500: #52708f;
+    --brass-600: #a8792f;
+    --brass-500: #FDBB07;
+    --brass-400: #FDBB07;
+    --paper-50: #faf7f0;
+    --paper-100: #f4efe3;
+    --paper-200: #ece4d2;
+    --ink-900: #191710;
+    --ink-700: #3d3a30;
+    --ink-500: #6b665a;
+    --line: #ddd3ba;
+
+    --bg: var(--paper-50);
+    --bg-raised: #ffffff;
+    --text: var(--ink-900);
+    --text-muted: var(--ink-500);
+    --border: var(--line);
+    --accent: var(--brass-600);
+    --accent-ink: #ffffff;
+    --navy: var(--navy-900);
+    --navy-ink: #eef2f6;
+    --shadow: 0 1px 2px rgba(25, 23, 16, 0.06), 0 8px 24px -12px rgba(25, 23, 16, 0.18);
+    --logo-icon: url("https://res.cloudinary.com/l7c886x3/image/upload/v1788873968/compmanagementlogo.png");
+    --radius: 16px;
+    --radius-sm: 10px;
+    --transition: 0.25s ease;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #0e1420;
+      --bg-raised: #141c2b;
+      --text: #eee9dc;
+      --text-muted: #9aa3b4;
+      --border: #263349;
+      --navy: #0a1424;
+      --navy-ink: #eef2f6;
+    }
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: "Inter", ui-sans-serif, system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  h1, h2, h3 { font-family: "Fraunces", Georgia, serif; margin: 0; }
+  p { margin: 0; }
+  a { color: inherit; text-decoration: none; }
+
+  /* ---------- Logo / Brand ---------- */
+  .brand {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 40px;
+  }
+  .brand-mark {
+    height: 52px;
+    width: 60px;
+    background: var(--logo-icon) center / contain no-repeat;
+    flex-shrink: 0;
+  }
+  .brand-text {
+    line-height: 1.15;
+    text-align: center;
+  }
+  .brand-text .b1 {
+    font-family: "Fraunces", serif;
+    font-weight: 600;
+    font-size: 1.25rem;
+    color: var(--text);
+  }
+  .brand-text .b1 .hl { color: var(--brass-400); }
+  .brand-text .b2 {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  /* ---------- Login card ---------- */
+  .login-card {
+    background: var(--bg-raised);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 40px;
+    width: 100%;
+    max-width: 400px;
+    box-shadow: var(--shadow);
+  }
+
+  .login-header {
+    margin-bottom: 28px;
+  }
+  .login-header h1 {
+    font-family: "Fraunces", serif;
+    font-size: 1.75rem;
+    color: var(--text);
+    margin-bottom: 8px;
+  }
+  .login-header p {
+    color: var(--text-muted);
+    font-size: 0.9rem;
+  }
+
+  /* ---------- Form ---------- */
+  .form-group { margin-bottom: 18px; }
+  .form-group label {
+    display: block;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--text);
+    margin-bottom: 7px;
+  }
+  .form-input {
+    width: 100%;
+    padding: 10px 14px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    font-size: 0.9rem;
+    background: var(--bg-raised);
+    color: var(--text);
+  }
+  .form-input:focus {
+    outline: none;
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 18%, transparent);
+  }
+  .form-input.error { border-color: #b91c1c; }
+  .field-error {
+    color: #b91c1c;
+    font-size: 0.78rem;
+    margin-top: 5px;
+  }
+
+  /* ---------- Remember / Forgot ---------- */
+  .form-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 24px;
+    font-size: 0.85rem;
+  }
+  .remember {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--text);
+    cursor: pointer;
+  }
+  .remember input { accent-color: var(--navy); }
+  .forgot {
+    color: var(--navy);
+    font-weight: 600;
+  }
+  .forgot:hover { text-decoration: underline; }
+
+  /* ---------- Buttons ---------- */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 12px 24px;
+    border-radius: 999px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    border: 1px solid transparent;
+    cursor: pointer;
+    transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+    white-space: nowrap;
+    width: 100%;
+  }
+  .btn:hover { transform: translateY(-1px); }
+  .btn:disabled { opacity: 0.65; cursor: not-allowed; transform: none; }
+  .btn-primary {
+    background: var(--brass-500);
+    color: #1a1206;
+    box-shadow: 0 8px 20px -8px rgba(192, 138, 46, 0.6);
+  }
+  .btn-primary:hover { background: var(--brass-400); }
+
+  /* ---------- Divider ---------- */
+  .divider {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 24px 0;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+  }
+  .divider::before, .divider::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+
+  /* ---------- Toast ---------- */
+  .toast {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    padding: 12px 20px;
+    border-radius: 8px;
+    color: #ffffff;
+    font-size: 0.9rem;
+    font-weight: 500;
+    box-shadow: var(--shadow);
+    z-index: 10000;
+    animation: slideIn 0.3s ease;
+    display: none;
+  }
+  .toast.show { display: block; }
+  @keyframes slideIn {
+    from { opacity: 0; transform: translateY(16px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ---------- Responsive ---------- */
+  @media (max-width: 480px) {
+    body { padding: 16px; }
+    .login-card { padding: 28px 20px; }
+  }
+</style>
+</head>
+
+<body>
+
+  <div class="brand">
+    <div class="brand-mark" aria-label="Comprehensive Management Solutions logo"></div>
+    <div class="brand-text">
+      <div class="b1">Comprehensive<span class="hl"> Management</span> Solutions</div>
+      <div class="b2">Admin Sign In</div>
+    </div>
+  </div>
+
+  <div class="login-card">
+    <div class="login-header">
+      <h1>Welcome back</h1>
+      <p>Sign in to your admin account</p>
+    </div>
+
+    <form id="loginForm">
+      <div class="form-group">
+        <label for="email">Email Address</label>
+        <input type="email" class="form-input" id="email" placeholder="you@company.com" required>
+        <div class="field-error" id="emailError"></div>
+      </div>
+
+      <div class="form-group">
+        <label for="password">Password</label>
+        <input type="password" class="form-input" id="password" placeholder="••••••••" required>
+        <div class="field-error" id="passwordError"></div>
+      </div>
+
+      <div class="form-footer">
+        <label class="remember">
+          <input type="checkbox" id="remember"> Remember me
+        </label>
+        <a href="#" class="forgot">Forgot password?</a>
+      </div>
+
+      <button type="submit" class="btn btn-primary" id="submitBtn">Sign in</button>
+    </form>
+
+    <div class="divider">or continue with</div>
+
+    <button class="btn btn-ghost" id="googleBtn">
+      <svg width="18" height="18" viewBox="0 0 24 24">
+        <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-5.02 3.28-8.35z"/>
+        <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.88.66-1.93 1.06-3.11 1.06-2.54 0-4.65-1.97-5.19-4.56H1.93l6.38-6.38c.49-.51.8-1.18.8-1.93 0-1.17-.5-2.2-1.36-2.96H3.37C1.5 7.32.29 9.46.29 11.88c0 3.02 1.67 5.54 4 6.85v2.07h2.77c-1.73 1.55-2.77 3.73-2.77 6.11 0 2.86 1.51 5.27 3.71 6.54z"/>
+        <path fill="#FBBC05" d="M5.53 17.02c.98-1.72 2.58-2.84 4.59-2.84 1.43 0 2.67.63 3.52 1.62l3.62-3.62c-1.08-1.35-2.68-2.2-4.49-2.2-3.35 0-6.05 2.43-6.29 5.48H1.93c.48-3.67 3.34-6.53 7.02-6.53 1.43 0 2.72.37 3.84 1.03l3.58 3.58c-1.02 1.04-1.77 2.34-2.01 3.79z"/>
+        <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.57 4.21 1.64l3.15-3.15C17.3 1.94 14.53.29 11.5.29c-4.18 0-7.61 3.11-7.99 7.19h-2.77c.86-6.11 6.51-10.84 12.27-10.84z"/>
+      </svg>
+      Google
+    </button>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+<script>
+const API_BASE = '/api/auth';
+
+// Elements
+const loginForm = document.getElementById('loginForm');
+const emailInput = document.getElementById('email');
+const passwordInput = document.getElementById('password');
+const submitBtn = document.getElementById('submitBtn');
+const toast = document.getElementById('toast');
+
+// Init
+document.addEventListener('DOMContentLoaded', () => {
+  // If already logged in (httpOnly cookie set by server), redirect to users page
+  fetch(`${API_BASE}/me`, {
+    method: 'GET',
+    credentials: 'include'
+  })
+    .then(async res => {
+      if (res.ok) {
+        window.location.href = '/admin/users/';
+      }
+    })
+    .catch(() => { /* not logged in, stay on login page */ });
+
+  loginForm.addEventListener('submit', handleLogin);
+});
+
+// Clear errors on input
+[emailInput, passwordInput].forEach(input => {
+  input.addEventListener('input', () => clearFieldError(input.id));
+});
+
+async function handleLogin(e) {
+  e.preventDefault();
+
+  clearAllFieldErrors();
+
+  const email = emailInput.value.trim();
+  const password = passwordInput.value;
+
+  let hasErrors = false;
+
+  if (!email) {
+    showFieldError('emailError', 'Email is required');
+    emailInput.classList.add('error');
+    hasErrors = true;
+  }
+  if (!password) {
+    showFieldError('passwordError', 'Password is required');
+    passwordInput.classList.add('error');
+    hasErrors = true;
+  }
+
+  if (hasErrors) return;
+
+  submitBtn.disabled = true;
+  submitBtn.textContent = 'Signing in...';
+
+  try {
+    const response = await fetch(`${API_BASE}/login`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      credentials: 'include',
+      body: JSON.stringify({ email, password })
+    });
+
+    const result = await response.json();
+
+    if (!response.ok || !result.success) {
+      throw new Error(result.error?.message || 'Invalid email or password');
+    }
+
+    // Token is set as httpOnly cookie by the server (res.cookie in login route)
+    showToast('Signed in successfully', 'success');
+
+    // Redirect to users page
+    setTimeout(() => {
+      window.location.href = '/admin/users/';
+    }, 800);
+  } catch (e) {
+    console.error('Login error:', e);
+    // Show error on password field
+    showFieldError('passwordError', e.message || 'Invalid email or password');
+    passwordInput.classList.add('error');
+    showToast(e.message || 'Sign in failed', 'error');
+  } finally {
+    submitBtn.disabled = false;
+    submitBtn.textContent = 'Sign in';
+  }
+}
+
+function showFieldError(elementId, message) {
+  const el = document.getElementById(elementId);
+  if (el) el.textContent = message;
+}
+
+function clearFieldError(inputId) {
+  const input = document.getElementById(inputId);
+  const errorMap = { email: 'emailError', password: 'passwordError' };
+  const errorId = errorMap[inputId];
+  if (input) input.classList.remove('error');
+  if (errorId) {
+    const errorEl = document.getElementById(errorId);
+    if (errorEl) errorEl.textContent = '';
+  }
+}
+
+function clearAllFieldErrors() {
+  ['emailError', 'passwordError'].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.textContent = '';
+  });
+  [emailInput, passwordInput].forEach(input => {
+    if (input) input.classList.remove('error');
+  });
+}
+
+function showToast(message, type = 'info') {
+  toast.textContent = message;
+  toast.style.background = type === 'error' ? '#b91c1c' : 'var(--navy)';
+  toast.classList.add('show');
+
+  setTimeout(() => {
+    toast.classList.remove('show');
+  }, 3000);
+}
+</script>
+
+</body>
+</html>
