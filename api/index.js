@@ -146,8 +146,12 @@ if (process.env.VERCEL !== '1') {
   startServer();
 }
 
-// Export as Vercel serverless function handler (catch-all for /api/*)
+// Export as Vercel serverless function handler
 export default (req, res) => {
-  // Vercel sets req.url to the original path for [...slug] catch-all functions
+  // Restore original URL from Vercel header (route rewrites change req.url)
+  const originalUrl = req.headers['x-vercel-original-url'] || req.url;
+  if (originalUrl !== req.url) {
+    req.url = originalUrl;
+  }
   app(req, res);
 };

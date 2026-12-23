@@ -985,7 +985,7 @@ window.openDeleteUserModal = openDeleteUserModal;
 // Logout
 async function handleLogout() {
   try {
-    await fetch(`${API_BASE.replace('/users', '')}/logout`, {
+    await fetch('/api/auth/logout', {
       method: 'POST',
       credentials: 'include'
     });
