@@ -4,49 +4,11 @@
   "installCommand": "npm install",
   "regions": ["iad1"],
   "functions": {
-    "api/index.js": {
+    "api/[...slug].js": {
       "maxDuration": 30
     }
   },
   "outputDirectory": ".",
-  "routes": [
-    {
-      "src": "/api/(.*)",
-      "dest": "/api/index.js"
-    },
-    {
-      "src": "/admin/leads/(.*)",
-      "dest": "/admin/leads/$1"
-    },
-    {
-      "src": "/admin/login",
-      "dest": "/admin/login/index.html"
-    },
-    {
-      "src": "/admin/login/",
-      "dest": "/admin/login/index.html"
-    },
-    {
-      "src": "/admin/(.*)",
-      "dest": "/admin/$1"
-    },
-    {
-      "src": "/probate/(.*)",
-      "dest": "/probate/$1"
-    },
-    {
-      "src": "/privacy/(.*)",
-      "dest": "/privacy/$1"
-    },
-    {
-      "src": "/terms/(.*)",
-      "dest": "/terms/$1"
-    },
-    {
-      "src": "/(.*)",
-      "dest": "/index.html"
-    }
-  ],
   "headers": [
     {
       "source": "/api/(.*)",
