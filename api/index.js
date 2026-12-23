@@ -78,6 +78,12 @@ app.get('*', (req, res, next) => {
   if (req.path.startsWith('/probate')) {
     return res.sendFile(path.join(projectRoot, 'probate', 'index.html'));
   }
+  if (req.path.startsWith('/privacy')) {
+    return res.sendFile(path.join(projectRoot, 'privacy', 'index.html'));
+  }
+  if (req.path.startsWith('/terms')) {
+    return res.sendFile(path.join(projectRoot, 'terms', 'index.html'));
+  }
   if (req.path.startsWith('/admin')) {
     if (req.path === '/admin' || req.path === '/admin/') {
       return res.sendFile(path.join(projectRoot, 'admin', 'dashboard', 'index.html'));
@@ -140,4 +146,13 @@ if (process.env.VERCEL !== '1') {
   startServer();
 }
 
-export default app;
+// Export as Vercel serverless function handler
+export default (req, res) => {
+  // Vercel route rewrites may change req.url to /api/index.js.
+  // Restore the original path from the Vercel header if present.
+  const originalUrl = req.headers['x-vercel-original-url'] || req.url;
+  if (originalUrl !== req.url) {
+    req.url = originalUrl;
+  }
+  app(req, res);
+};

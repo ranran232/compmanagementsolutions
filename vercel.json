@@ -5,7 +5,8 @@
   "regions": ["iad1"],
   "functions": {
     "api/index.js": {
-      "maxDuration": 30
+      "maxDuration": 30,
+      "runtime": "nodejs18.x"
     }
   },
   "outputDirectory": ".",
@@ -17,6 +18,14 @@
     {
       "src": "/admin/leads/(.*)",
       "dest": "/admin/leads/$1"
+    },
+    {
+      "src": "/admin/login",
+      "dest": "/admin/login/index.html"
+    },
+    {
+      "src": "/admin/login/",
+      "dest": "/admin/login/index.html"
     },
     {
       "src": "/admin/(.*)",
