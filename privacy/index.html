@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#082653">
+  <meta name="description" content="Privacy Policy for Comprehensive Management Solutions, Inc.">
+  <title>Privacy Policy | Comprehensive Management Solutions</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --navy-950: #071b38;
+      --navy-900: #082653;
+      --navy-850: #0d315f;
+      --navy-800: #163b68;
+      --gold: #fdbb07;
+      --gold-dark: #d99d00;
+      --paper: #f7f5ef;
+      --paper-deep: #eee9dc;
+      --ink: #182235;
+      --muted: #647084;
+      --line: #e5e0d4;
+      --white: #fff;
+      --shadow: 0 18px 55px rgba(8, 38, 83, .08);
+    }
+
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: "Inter", ui-sans-serif, system-ui, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    .site-header {
+      position: relative;
+      z-index: 2;
+      background:
+        radial-gradient(ellipse at 85% 0%, rgba(67, 100, 143, .28), transparent 42%),
+        var(--navy-900);
+      color: var(--white);
+      border-bottom: 1px solid rgba(255,255,255,.12);
+    }
+
+    .nav-wrap {
+      width: min(1440px, calc(100% - 64px));
+      min-height: 104px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 34px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 15px;
+      flex-shrink: 0;
+    }
+
+    .brand-mark {
+      width: 78px;
+      height: 48px;
+      display: grid;
+      place-items: center;
+      background: rgba(3, 24, 54, .45);
+      border: 1px solid rgba(255,255,255,.08);
+    }
+
+    .brand-mark svg { width: 62px; height: 38px; }
+
+    .brand-copy { line-height: 1.05; }
+
+    .brand-name {
+      font-family: "Fraunces", Georgia, serif;
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: -.35px;
+      white-space: nowrap;
+    }
+
+    .brand-name span { color: var(--gold); }
+
+    .brand-subtitle {
+      margin-top: 4px;
+      color: rgba(255,255,255,.72);
+      font-size: 11px;
+      letter-spacing: 1.1px;
+      text-transform: uppercase;
+    }
+
+    .main-nav {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: clamp(18px, 2.2vw, 38px);
+      font-size: 15px;
+      font-weight: 600;
+    }
+
+    .main-nav a:not(.nav-cta) {
+      color: rgba(255,255,255,.9);
+      transition: color .2s ease;
+    }
+
+    .main-nav a:not(.nav-cta):hover { color: var(--gold); }
+
+    .nav-cta {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 48px;
+      padding: 0 25px;
+      border-radius: 999px;
+      background: var(--gold);
+      color: #171717;
+      font-weight: 700;
+      box-shadow: 0 8px 22px rgba(253,187,7,.16);
+      transition: background .2s ease, transform .2s ease;
+      white-space: nowrap;
+    }
+
+    .nav-cta:hover {
+      background: #ffca32;
+      transform: translateY(-1px);
+    }
+
+    .page-intro {
+      position: relative;
+      overflow: hidden;
+      background:
+        linear-gradient(110deg, rgba(8,38,83,.98), rgba(13,49,95,.96)),
+        var(--navy-900);
+      color: var(--white);
+    }
+
+    .page-intro::after {
+      content: "";
+      position: absolute;
+      width: 520px;
+      height: 520px;
+      right: -110px;
+      top: -300px;
+      border: 1px solid rgba(255,255,255,.1);
+      border-radius: 50%;
+      box-shadow: 0 0 0 55px rgba(255,255,255,.025), 0 0 0 110px rgba(255,255,255,.02);
+      pointer-events: none;
+    }
+
+    .intro-inner {
+      position: relative;
+      z-index: 1;
+      width: min(1120px, calc(100% - 48px));
+      margin: 0 auto;
+      padding: 72px 0 76px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 18px;
+      color: var(--gold);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 1.8px;
+      text-transform: uppercase;
+    }
+
+    .eyebrow::before {
+      content: "";
+      width: 28px;
+      height: 1px;
+      background: var(--gold);
+    }
+
+    h1 {
+      margin: 0;
+      font-family: "Fraunces", Georgia, serif;
+      font-size: clamp(42px, 5.4vw, 66px);
+      line-height: 1.04;
+      font-weight: 600;
+      letter-spacing: -1.8px;
+    }
+
+    h1 span { color: var(--gold); }
+
+    .intro-copy {
+      max-width: 620px;
+      margin-top: 18px;
+      color: rgba(238,243,250,.78);
+      font-size: 16px;
+      line-height: 1.75;
+    }
+
+    .content-area {
+      padding: 64px 24px 88px;
+    }
+
+    .content-layout {
+      width: min(920px, 100%);
+      margin: 0 auto;
+    }
+
+    .content-card {
+      padding: clamp(28px, 5vw, 58px);
+      background: var(--white);
+      border: 1px solid rgba(8,38,83,.07);
+      border-radius: 8px;
+      box-shadow: var(--shadow);
+    }
+
+    .policy-content {
+      color: #5d6878;
+      font-size: 15px;
+      line-height: 1.85;
+    }
+
+    .policy-content h2 {
+      margin: 38px 0 14px;
+      padding-top: 26px;
+      border-top: 1px solid var(--line);
+      color: var(--navy-900);
+      font-family: "Fraunces", Georgia, serif;
+      font-size: 27px;
+      line-height: 1.2;
+      font-weight: 600;
+    }
+
+    .policy-content h2:first-child {
+      margin-top: 0;
+      padding-top: 0;
+      border-top: 0;
+    }
+
+    .policy-content h3 {
+      margin: 24px 0 9px;
+      color: var(--navy-850);
+      font-size: 16px;
+      line-height: 1.4;
+      font-weight: 700;
+    }
+
+    .policy-content p { margin: 0 0 15px; }
+
+    .policy-content ul {
+      margin: 4px 0 20px;
+      padding-left: 22px;
+    }
+
+    .policy-content li {
+      margin: 0 0 7px;
+      padding-left: 4px;
+    }
+
+    .policy-content li::marker { color: var(--gold-dark); }
+
+    .last-updated {
+      margin-top: 38px !important;
+      padding-top: 18px;
+      border-top: 1px solid var(--line);
+      color: #8791a0;
+      font-size: 12px;
+      text-align: right;
+    }
+
+    .site-footer {
+      background: var(--navy-950);
+      color: rgba(255,255,255,.72);
+    }
+
+    .footer-inner {
+      width: min(1120px, calc(100% - 48px));
+      margin: 0 auto;
+      padding: 42px 0 30px;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 28px 40px;
+      align-items: center;
+    }
+
+    .footer-brand {
+      display: flex;
+      align-items: center;
+      gap: 13px;
+    }
+
+    .footer-brand .brand-mark {
+      width: 58px;
+      height: 40px;
+    }
+
+    .footer-brand .brand-mark svg { width: 48px; height: 31px; }
+
+    .footer-brand .brand-name { font-size: 16px; }
+
+    .footer-brand .brand-subtitle { font-size: 9px; }
+
+    .footer-links {
+      display: flex;
+      gap: 25px;
+      flex-wrap: wrap;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .footer-links a:hover { color: var(--gold); }
+
+    .footer-note {
+      grid-column: 1 / -1;
+      padding-top: 22px;
+      border-top: 1px solid rgba(255,255,255,.12);
+      color: rgba(255,255,255,.55);
+      font-size: 11px;
+      line-height: 1.7;
+    }
+
+    @media (max-width: 900px) {
+      .nav-wrap {
+        width: min(100% - 40px, 720px);
+        min-height: 88px;
+      }
+
+      .main-nav { gap: 16px; font-size: 13px; }
+      .main-nav .nav-cta { padding: 0 17px; min-height: 42px; }
+      .brand-mark { width: 62px; height: 42px; }
+      .brand-mark svg { width: 52px; }
+      .brand-name { font-size: 17px; }
+    }
+
+    @media (max-width: 680px) {
+      .nav-wrap {
+        width: calc(100% - 36px);
+        min-height: auto;
+        padding: 18px 0;
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 18px;
+      }
+
+      .brand-name { font-size: 18px; }
+
+      .main-nav {
+        width: 100%;
+        justify-content: flex-start;
+        gap: 18px;
+        flex-wrap: wrap;
+      }
+
+      .main-nav a { font-size: 12px; }
+      .main-nav .nav-cta { min-height: 38px; padding: 0 15px; }
+
+      .intro-inner {
+        width: calc(100% - 40px);
+        padding: 54px 0 58px;
+      }
+
+      h1 { letter-spacing: -1px; }
+      .intro-copy { font-size: 14px; }
+
+      .content-area { padding: 32px 14px 54px; }
+      .content-card { padding: 25px 21px; }
+      .policy-content { font-size: 14px; }
+      .policy-content h2 { font-size: 23px; margin-top: 30px; }
+
+      .footer-inner {
+        width: calc(100% - 40px);
+        grid-template-columns: 1fr;
+        padding-top: 34px;
+      }
+
+      .footer-links { gap: 18px; }
+      .footer-note { grid-column: auto; }
+    }
+  </style>
+</head>
+
+<body>
+  <header class="site-header">
+    <div class="nav-wrap">
+      <a class="brand" href="../index.html" aria-label="Comprehensive Management Solutions home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 100 62" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M8 48L50 55L92 48L50 41L8 48Z" stroke="#E8C45B" stroke-width="1.6"/>
+            <path d="M17 44V25L30 17V39M30 39V10L43 3V42M43 42V19L56 11V44M56 44V27L70 20V46M70 46V33L83 28V47" stroke="#DCE7F4" stroke-width="1.7" stroke-linejoin="round"/>
+            <path d="M24 46L50 50L77 45M36 38L50 34L64 38M43 25L50 21L57 25" stroke="#DCE7F4" stroke-width="1.4" stroke-linecap="round"/>
+            <path d="M50 3V15M44 9L50 3L56 9" stroke="#DCE7F4" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </span>
+        <span class="brand-copy">
+          <span class="brand-name"><span>Comprehensive</span> Management</span>
+          <span class="brand-subtitle">Solutions, Inc.</span>
+        </span>
+      </a>
+
+      <nav class="main-nav" aria-label="Main navigation">
+        <a class="back-home" href="/">← Back to Home</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-intro">
+      <div class="intro-inner">
+        <div class="eyebrow">Comprehensive Management Solutions</div>
+        <h1>Your privacy <span>matters.</span></h1>
+        <p class="intro-copy">
+          We respect your privacy and are committed to handling your personal information
+          responsibly. Please review this policy to understand what information we collect
+          and how we use it.
+        </p>
+      </div>
+    </section>
+
+    <section class="content-area">
+      <div class="content-layout">
+        <article class="content-card policy-content">
+          <h2>1. Information We Collect</h2>
+          <p>We collect several different types of information for various purposes, including to provide and improve our Service to you.</p>
+
+          <h3>A. Personal Information</h3>
+          <p>When you use our Service, we may ask you to provide us with certain personally identifiable information that can be used to contact or identify you ("Personal Data"). Personally identifiable information may include, but is not limited to:</p>
+          <ul>
+            <li>Email address</li>
+            <li>Name</li>
+            <li>Phone number</li>
+            <li>Address</li>
+          </ul>
+
+          <h3>B. Automatically Collected Information</h3>
+          <p>When you access the Service, we may automatically collect information about your device and connection. This may include:</p>
+          <ul>
+            <li>IP address</li>
+            <li>Browser type and version</li>
+            <li>Operating system</li>
+            <li>Cookie information</li>
+          </ul>
+
+          <h2>2. How We Use Your Information</h2>
+          <p>We use the information we collect in various ways, including:</p>
+          <ul>
+            <li>To provide and maintain the Service</li>
+            <li>To notify you about changes to our Service</li>
+            <li>To allow you to participate in interactive features of our Service when you choose to do so</li>
+            <li>To provide customer support</li>
+            <li>To gather analysis or valuable information so we can improve the Service</li>
+          </ul>
+
+          <h2>3. Disclosure of Your Information</h2>
+          <p>We may disclose your Personal Data in the following situations:</p>
+          <ul>
+            <li>With your consent</li>
+            <li>To comply with a legal obligation</li>
+            <li>To protect and defend our rights or property</li>
+            <li>To prevent or investigate possible wrongdoing in connection with the Service</li>
+            <li>To protect the personal safety of users of the Service or the public</li>
+            <li>To third-party service providers who work on our behalf</li>
+          </ul>
+
+          <h2>4. Data Security</h2>
+          <p>The security of your Personal Data is important to us, but remember that no method of transmission over the Internet, or method of electronic storage, is 100% secure. While we strive to use commercially acceptable means to protect your Personal Data, we cannot guarantee its absolute security.</p>
+
+          <h2>5. Your Rights</h2>
+          <p>You have the right to:</p>
+          <ul>
+            <li>Access, correction, or deletion of your Personal Data</li>
+            <li>Restrict or object to the processing of your Personal Data</li>
+            <li>Data portability of your Personal Data</li>
+            <li>Lodge a complaint with a supervisory authority</li>
+          </ul>
+
+          <h3>Cookies</h3>
+          <p>We use cookies to enhance your browsing experience. You can manage cookie preferences through your browser settings.</p>
+
+          <h2>6. Links to Other Sites</h2>
+          <p>Our Service may contain links to other sites that are not operated by us. If you click on a third-party link, you will be directed to that third party's site. We strongly advise you to review the Privacy Policy of every site you visit. We have no control over and assume no responsibility for the content, privacy policies, or practices of any third-party sites or services.</p>
+
+          <h2>7. Children's Privacy</h2>
+          <p>Our Service does not address anyone under the age of 18. We do not knowingly collect personally identifiable information from children under 18. In the event we learn that we have collected personal information from a child under 18 without verification of parental consent, we immediately delete that information from our servers.</p>
+
+          <p class="last-updated">Last updated: December 22, 2026</p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <a class="footer-brand" href="../index.html" aria-label="Comprehensive Management Solutions home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 100 62" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M8 48L50 55L92 48L50 41L8 48Z" stroke="#E8C45B" stroke-width="1.6"/>
+            <path d="M17 44V25L30 17V39M30 39V10L43 3V42M43 42V19L56 11V44M56 44V27L70 20V46M70 46V33L83 28V47" stroke="#DCE7F4" stroke-width="1.7" stroke-linejoin="round"/>
+            <path d="M24 46L50 50L77 45M36 38L50 34L64 38M43 25L50 21L57 25" stroke="#DCE7F4" stroke-width="1.4" stroke-linecap="round"/>
+            <path d="M50 3V15M44 9L50 3L56 9" stroke="#DCE7F4" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </span>
+        <span class="brand-copy">
+          <span class="brand-name"><span>Comprehensive</span> Management</span>
+          <span class="brand-subtitle">Solutions, Inc. — Detroit, MI</span>
+        </span>
+      </a>
+
+      <nav class="footer-links" aria-label="Footer navigation">
+        <a href="../index.html">Home</a>
+        <a href="../terms/index.html">Terms</a>
+        <a href="../privacy/index.html">Privacy</a>
+      </nav>
+
+      <div class="footer-note">
+        Licensed, bonded and insured. Managed and owned by a licensed Michigan real estate broker.
+        Documentation available upon request.
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
