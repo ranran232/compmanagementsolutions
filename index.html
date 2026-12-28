@@ -2887,8 +2887,6 @@ linear-gradient(
           <input
             type="range"
             class="comparison-range"
-            min="0"
-            max="100"
             value="50"
             aria-label="Slide to compare before and after property images"
           >
@@ -3168,7 +3166,7 @@ linear-gradient(
            <div class="modal-opt-in">
   <input type="checkbox" id="modalOptIn" name="optIn" required>
   <label for="modalOptIn">
-    By checking this box, I agree to receive marketing and non-marketing communications from Comprehensive Management Solutions, Inc. via text message and email. Message frequency varies. Message and data rates may apply. Reply STOP to opt out of text messages or unsubscribe from emails at any time. Consent is not a condition of purchase. I agree to the <a href="terms/index.html">Terms & Conditions</a> and <a href="privacy/index.html">Privacy Policy</a>.
+    By checking this box, I agree to receive marketing and non-marketing communications from Comprehensive Management Solutions, Inc. via text message and email. Message frequency varies. Message and data rates may apply. Reply STOP to opt out of text messages or unsubscribe from emails at any time. Consent is not a condition of purchase. I agree to the <a href="/terms">Terms & Conditions</a> and <a href="/privacy">Privacy Policy</a>.
   </label>
 </div>
 
@@ -3475,6 +3473,7 @@ linear-gradient(
             var email = form.email.value.trim();
             var phone = form.phone ? form.phone.value.trim() : '';
             var message = form.message.value.trim();
+            var optIn = form.optIn ? form.optIn.checked : false;
 
             submitBtn.disabled = true;
             isSubmitting = true;
@@ -3485,7 +3484,7 @@ linear-gradient(
               var response = await fetch('/api/contacts', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ firstName: first, lastName: last, email: email, phone: phone, message: message })
+                body: JSON.stringify({ firstName: first, lastName: last, email: email, phone: phone, message: message, optIn: optIn })
               });
 
               var data = await response.json();

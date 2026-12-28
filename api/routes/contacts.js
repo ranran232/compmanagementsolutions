@@ -120,7 +120,7 @@ router.post('/', validateContact, async (req, res) => {
       });
     }
 
-    const { firstName, lastName, email, phone, message } = req.body;
+    const { firstName, lastName, email, phone, message, optIn } = req.body;
 
     const contact = await Contact.create({
       firstName,
@@ -130,6 +130,7 @@ router.post('/', validateContact, async (req, res) => {
       message,
       tag: 'general',
       source: 'homepage',
+      optIn: optIn === true,
       ipAddress: req.ip || req.connection?.remoteAddress,
       userAgent: req.get('User-Agent')
     });
@@ -236,8 +237,11 @@ router.post('/admin', validateAdminLead, async (req, res) => {
       value,
       source,
       tags,
-      notes
+      notes,
+      optIn
     } = req.body;
+
+    const optInValue = optIn === true || optIn === 'true' || optIn === '1' || optIn === 'on';
 
     const nameParts = name.trim().split(' ');
     const firstName = nameParts[0] || '';
@@ -272,6 +276,7 @@ router.post('/admin', validateAdminLead, async (req, res) => {
         contact.message = notes || '';
         contact.notes = notes || '';
       }
+      if (optIn !== undefined) contact.optIn = optInValue;
       contact.ipAddress = req.ip || req.connection?.remoteAddress;
       contact.userAgent = req.get('User-Agent');
 
@@ -290,6 +295,7 @@ router.post('/admin', validateAdminLead, async (req, res) => {
         source: source || 'admin',
         tags: tagArray,
         assistance: tagArray,
+        optIn: optInValue,
         message: notes || '',
         notes: notes || '',
         tag: 'general',
@@ -517,7 +523,8 @@ router.put('/:id', validateLeadUpdate, async (req, res) => {
       tags,
       notes,
       stage,
-      status
+      status,
+      optIn
     } = req.body;
 
     const updateData = {};
@@ -541,6 +548,7 @@ router.put('/:id', validateLeadUpdate, async (req, res) => {
     if (tags !== undefined) {
       updateData.assistance = tags;
     }
+    if (optIn !== undefined) updateData.optIn = optIn;
 
     const contact = await Contact.findByIdAndUpdate(
       req.params.id,

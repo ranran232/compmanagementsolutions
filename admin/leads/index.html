@@ -453,6 +453,19 @@ body {
   white-space: nowrap;
 }
 
+.optin-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--success);
+  background: var(--success-light);
+  padding: 2px 8px;
+  border-radius: var(--radius-sm);
+  margin-left: 8px;
+}
+
 .lead-meta {
   display: flex;
   flex-direction: column;
@@ -972,7 +985,7 @@ body {
         <div class="form-row">
           <div class="form-group">
             <label class="form-label" for="leadValue">Estimated Value</label>
-            <input type="number" class="form-input" id="leadValue" name="value" placeholder="0" min="0" step="100">
+            <input type="number" class="form-input" id="leadValue" name="value" placeholder="0">
           </div>
           <div class="form-group">
             <label class="form-label" for="leadSource">Source</label>
@@ -988,6 +1001,14 @@ body {
               <option value="other">Other</option>
             </select>
           </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="leadOptIn" style="display: flex; align-items: center; gap: 8px; margin-bottom: 0;">
+            <input type="checkbox" id="leadOptIn" name="optIn" value="1">
+            Opt in to marketing communications
+          </label>
+          <p style="font-size: 11px; color: var(--text-muted); margin-top: 4px; margin-bottom: 0;">We'll only contact you about this lead.</p>
         </div>
 
         <div class="form-group">
@@ -1207,6 +1228,7 @@ function normalizeLead(lead) {
     phone: lead.phone || '',
     company: lead.company || '',
     value: lead.value || 0,
+    optIn: lead.optIn === true,
     source: lead.source || '',
     tags: Array.isArray(lead.tags) ? lead.tags : (lead.assistance || []),
     notes: lead.notes || lead.message || '',
@@ -1239,7 +1261,8 @@ async function createLead(data, stageId) {
     value: parseFloat(data.value) || 0,
     source: data.source || 'admin',
     tags: data.tags,
-    notes: data.notes
+    notes: data.notes,
+    optIn: data.optIn
   };
 
   console.log('Creating lead with data:', leadData);
@@ -1287,7 +1310,8 @@ async function updateLead(leadId, data) {
       tags: data.tags ? data.tags.split(',').map(t => t.trim()).filter(Boolean) : [],
       notes: data.notes,
       stage: leads[index].stage,  // Preserve current stage
-      status: leads[index].status // Preserve current status
+      status: leads[index].status, // Preserve current status
+      optIn: data.optIn
     };
 
     const updated = await apiRequest(`${API_BASE}/${leadId}`, {
@@ -1497,7 +1521,7 @@ function renderLeadCard(lead) {
   return `
     <div class="lead-card" draggable="true" data-lead-id="${lead.id}" tabindex="0" role="button" aria-label="Edit ${escapeHtml(lead.name)}">
       <div class="lead-header">
-        <h3 class="lead-name">${escapeHtml(lead.name)}</h3>
+        <h3 class="lead-name">${escapeHtml(lead.name)}${lead.optIn ? '<span class="optin-badge">Opted in</span>' : ''}</h3>
         <span class="${valueClass}">${formattedValue}</span>
       </div>
       <div class="lead-meta">
@@ -1770,7 +1794,8 @@ function handleFormSubmit(e) {
     value: getVal('value') ? parseFloat(getVal('value')) : undefined,
     source: getVal('source'),
     tags: getVal('tags'),
-    notes: getVal('notes')
+    notes: getVal('notes'),
+    optIn: formData.get('optIn') === '1'
   };
 
   console.log('Form data being sent:', data);
