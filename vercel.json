@@ -1,60 +1,49 @@
+
 {
-  "buildCommand": "echo 'No build step required'",
-  "devCommand": "npm run dev",
+  "$schema": "https://openapi.vercel.sh/vercel.json",
   "installCommand": "npm install",
   "regions": ["iad1"],
   "functions": {
-    "api/index.js": {
+    "api/[...path].js": {
       "maxDuration": 30
     }
   },
-  "outputDirectory": ".",
-  "routes": [
+  "rewrites": [
     {
-      "src": "/api/(.*)",
-      "dest": "/api/index.js"
+      "source": "/admin",
+      "destination": "/admin/dashboard/index.html"
     },
     {
-      "src": "/admin/leads/(.*)",
-      "dest": "/admin/leads/$1"
+      "source": "/admin/",
+      "destination": "/admin/dashboard/index.html"
     },
     {
-      "src": "/admin/login",
-      "dest": "/admin/login/index.html"
+      "source": "/admin/login",
+      "destination": "/admin/login/index.html"
     },
     {
-      "src": "/admin/login/",
-      "dest": "/admin/login/index.html"
+      "source": "/admin/login/",
+      "destination": "/admin/login/index.html"
     },
     {
-      "src": "/admin/(.*)",
-      "dest": "/admin/$1"
+      "source": "/admin/leads",
+      "destination": "/admin/leads/index.html"
     },
     {
-      "src": "/probate/(.*)",
-      "dest": "/probate/$1"
+      "source": "/admin/leads/",
+      "destination": "/admin/leads/index.html"
     },
     {
-      "src": "/privacy/(.*)",
-      "dest": "/privacy/$1"
+      "source": "/probate",
+      "destination": "/probate/index.html"
     },
     {
-      "src": "/terms/(.*)",
-      "dest": "/terms/$1"
+      "source": "/privacy",
+      "destination": "/privacy/index.html"
     },
     {
-      "src": "/(.*)",
-      "dest": "/index.html"
-    }
-  ],
-  "headers": [
-    {
-      "source": "/api/(.*)",
-      "headers": [
-        { "key": "Access-Control-Allow-Origin", "value": "*" },
-        { "key": "Access-Control-Allow-Methods", "value": "GET, POST, PUT, PATCH, DELETE, OPTIONS" },
-        { "key": "Access-Control-Allow-Headers", "value": "Content-Type, Authorization" }
-      ]
+      "source": "/terms",
+      "destination": "/terms/index.html"
     }
   ]
 }
