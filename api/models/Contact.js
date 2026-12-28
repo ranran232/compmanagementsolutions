@@ -46,6 +46,10 @@ const contactSchema = new mongoose.Schema({
     trim: true,
     maxlength: 100
   },
+  value: {
+    type: Number,
+    default: 0
+  },
   address: {
     type: String,
     trim: true,
