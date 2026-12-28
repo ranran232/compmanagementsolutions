@@ -142,8 +142,7 @@ if (process.env.VERCEL !== '1') {
   startServer();
 }
 
-// Export as Vercel serverless function handler (catch-all for /api/*)
+// Export as Vercel serverless function handler
 export default (req, res) => {
-  // Vercel sets req.url to the original path for [...slug] catch-all functions
   app(req, res);
 };
