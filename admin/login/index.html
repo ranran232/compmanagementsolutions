@@ -1,251 +1,566 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Log In | Comprehensive Management Solutions</title>
+<meta name="theme-color" content="#faf7f0">
+<title>Admin Sign In | Comprehensive Management Solutions</title>
+
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link
-  href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap"
-  rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
 <style>
-  :root {
-    --navy-950: #0c1c31;
-    --navy-900: #02296C;
-    --navy-800: #16304f;
-    --navy-700: #24456e;
-    --slate-500: #52708f;
-    --brass-600: #a8792f;
-    --brass-500: #FDBB07;
-    --brass-400: #FDBB07;
-    --paper-50: #faf7f0;
-    --paper-100: #f4efe3;
-    --paper-200: #ece4d2;
-    --ink-900: #191710;
-    --ink-700: #3d3a30;
-    --ink-500: #6b665a;
-    --line: #ddd3ba;
+:root {
+  --navy: #02296C;
+  --navy-dark: #0c1c31;
+  --gold: #FDBB07;
+  --gold-dark: #d99b00;
+  --paper: #faf7f0;
+  --white: #ffffff;
+  --ink: #191710;
+  --muted: #777366;
+  --border: #e7e0d1;
+  --danger: #b91c1c;
+  --success: #15803d;
+  --radius: 20px;
+  --shadow: 0 20px 60px rgba(25, 23, 16, 0.08);
+}
 
-    --bg: var(--paper-50);
-    --bg-raised: #ffffff;
-    --text: var(--ink-900);
-    --text-muted: var(--ink-500);
-    --border: var(--line);
-    --accent: var(--brass-600);
-    --accent-ink: #ffffff;
-    --navy: var(--navy-900);
-    --navy-ink: #eef2f6;
-    --shadow: 0 1px 2px rgba(25, 23, 16, 0.06), 0 8px 24px -12px rgba(25, 23, 16, 0.18);
-    --logo-icon: url("https://res.cloudinary.com/l7c886x3/image/upload/v1788873968/compmanagementlogo.png");
-    --radius: 16px;
-    --radius-sm: 10px;
-    --transition: 0.25s ease;
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  min-height: 100svh;
+  background:
+    radial-gradient(ellipse at 12% 15%, rgba(253,187,7,.07), transparent 35%),
+    radial-gradient(ellipse at 90% 85%, rgba(2,41,108,.045), transparent 35%),
+    var(--paper);
+  color: var(--ink);
+  font-family: "Inter", sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+button, input {
+  font: inherit;
+}
+
+.page {
+  min-height: 100vh;
+  min-height: 100svh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 48px 7%;
+}
+
+.login-layout {
+  width: 100%;
+  max-width: 1080px;
+  display: grid;
+  grid-template-columns: 1fr 440px;
+  align-items: center;
+  gap: clamp(55px, 9vw, 125px);
+}
+
+/* Branding */
+
+.brand-panel {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.brand-logo {
+  width: 88px;
+  height: 76px;
+  background: url("https://res.cloudinary.com/l7c886x3/image/upload/v1788873968/compmanagementlogo.png")
+    center / contain no-repeat;
+  margin-bottom: 28px;
+}
+
+.brand-name {
+  font-family: "Fraunces", Georgia, serif;
+  font-size: clamp(2rem, 3.5vw, 3.15rem);
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -1.5px;
+  max-width: 490px;
+}
+
+.brand-name .highlight {
+  color: var(--gold-dark);
+}
+
+.brand-description {
+  margin-top: 20px;
+  max-width: 390px;
+  font-size: 0.96rem;
+  line-height: 1.8;
+  color: var(--muted);
+}
+
+.brand-divider {
+  width: 55px;
+  height: 3px;
+  border-radius: 10px;
+  background: var(--gold);
+  margin-top: 30px;
+}
+
+/* Login Card */
+
+.login-card {
+  width: 100%;
+  background: var(--white);
+  border: 1px solid rgba(221,211,186,.8);
+  border-radius: var(--radius);
+  padding: 46px 42px;
+  box-shadow: var(--shadow);
+  position: relative;
+  overflow: hidden;
+  animation: cardEnter .55s ease both;
+}
+
+.login-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, var(--navy), var(--gold));
+}
+
+.login-header {
+  margin-bottom: 34px;
+}
+
+.login-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--navy);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  margin-bottom: 16px;
+}
+
+.login-eyebrow::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  background: var(--gold);
+  border-radius: 50%;
+}
+
+.login-header h1 {
+  font-family: "Fraunces", Georgia, serif;
+  font-size: 2.25rem;
+  font-weight: 600;
+  letter-spacing: -1px;
+  line-height: 1.2;
+  margin: 0 0 10px;
+}
+
+.login-header p {
+  color: var(--muted);
+  font-size: 0.9rem;
+  line-height: 1.6;
+}
+
+/* Form */
+
+.form-group {
+  margin-bottom: 24px;
+}
+
+.form-group label {
+  display: block;
+  font-size: 0.84rem;
+  font-weight: 600;
+  margin-bottom: 10px;
+}
+
+.input-wrapper {
+  position: relative;
+}
+
+.form-input {
+  width: 100%;
+  height: 54px;
+  padding: 0 48px 0 16px;
+  border: 1px solid var(--border);
+  border-radius: 11px;
+  background: #fff;
+  color: var(--ink);
+  font-size: 0.92rem;
+  outline: none;
+  transition: border-color .2s, box-shadow .2s, background .2s;
+}
+
+.form-input::placeholder {
+  color: #aaa69b;
+}
+
+.form-input:hover {
+  border-color: #c8bea8;
+}
+
+.form-input:focus {
+  border-color: var(--navy);
+  box-shadow: 0 0 0 4px rgba(2,41,108,.08);
+}
+
+.form-input.error {
+  border-color: var(--danger);
+  background: #fffafa;
+}
+
+.password-toggle {
+  position: absolute;
+  right: 13px;
+  top: 50%;
+  transform: translateY(-50%);
+  border: none;
+  background: transparent;
+  color: #898578;
+  cursor: pointer;
+  padding: 7px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 6px;
+}
+
+.password-toggle:hover {
+  color: var(--navy);
+  background: #f5f3ed;
+}
+
+.password-toggle svg {
+  width: 19px;
+  height: 19px;
+}
+
+.field-error {
+  color: var(--danger);
+  font-size: 0.78rem;
+  margin-top: 8px;
+  line-height: 1.5;
+}
+
+/* Button */
+
+.btn {
+  width: 100%;
+  height: 54px;
+  border: none;
+  border-radius: 11px;
+  background: var(--gold);
+  color: #191710;
+  font-size: 0.93rem;
+  font-weight: 700;
+  cursor: pointer;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  transition: background .2s, transform .2s, box-shadow .2s;
+  box-shadow: 0 7px 18px rgba(192,138,46,.19);
+}
+
+.btn:hover {
+  background: #f0ae00;
+  transform: translateY(-2px);
+  box-shadow: 0 10px 24px rgba(192,138,46,.25);
+}
+
+.btn:active {
+  transform: translateY(0);
+}
+
+.btn:disabled {
+  opacity: .7;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.btn:focus-visible,
+.password-toggle:focus-visible {
+  outline: 3px solid rgba(2,41,108,.35);
+  outline-offset: 3px;
+}
+
+.btn-spinner {
+  width: 17px;
+  height: 17px;
+  border: 2px solid rgba(25,23,16,.25);
+  border-top-color: #191710;
+  border-radius: 50%;
+  animation: spin .7s linear infinite;
+}
+
+/* Card Footer */
+
+.card-footer {
+  border-top: 1px solid #f0ede5;
+  margin-top: 32px;
+  padding-top: 22px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  color: #918c80;
+  font-size: 0.75rem;
+}
+
+.card-footer svg {
+  width: 15px;
+  height: 15px;
+  color: var(--navy);
+}
+
+/* Toast */
+
+.toast {
+  position: fixed;
+  bottom: 28px;
+  right: 28px;
+  max-width: calc(100% - 40px);
+  padding: 14px 20px;
+  border-radius: 10px;
+  color: white;
+  font-size: .87rem;
+  font-weight: 500;
+  box-shadow: 0 8px 25px rgba(0,0,0,.15);
+  z-index: 1000;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(12px);
+  transition: all .25s ease;
+}
+
+.toast.show {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+.toast.success {
+  background: var(--success);
+}
+
+.toast.error {
+  background: var(--danger);
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes cardEnter {
+  from {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Responsive */
+
+@media (max-width: 850px) {
+  .page {
+    padding: 45px 24px;
   }
 
-  * { box-sizing: border-box; }
-  html { scroll-behavior: smooth; }
-  body {
-    margin: 0;
-    background: var(--bg);
-    color: var(--text);
-    font-family: "Inter", ui-sans-serif, system-ui, sans-serif;
-    -webkit-font-smoothing: antialiased;
-    overflow-x: hidden;
-    height: 100vh;
-    display: flex;
+  .login-layout {
+    max-width: 460px;
+    grid-template-columns: 1fr;
+    gap: 36px;
+  }
+
+  .brand-panel {
     align-items: center;
-    justify-content: center;
-  }
-
-  h1, h2, h3 { font-family: "Fraunces", Georgia, serif; margin: 0; }
-  p { margin: 0; }
-  a { color: inherit; text-decoration: none; }
-
-  .brand {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 12px;
-    margin-bottom: 40px;
-  }
-  .brand-mark {
-    height: 52px;
-    width: 60px;
-    background: var(--logo-icon) center / contain no-repeat;
-    flex-shrink: 0;
-  }
-  .brand-text {
-    line-height: 1.15;
     text-align: center;
   }
-  .brand-text .b1 {
-    font-family: "Fraunces", serif;
-    font-weight: 600;
-    font-size: 1.25rem;
-    color: var(--text);
+
+  .brand-logo {
+    width: 65px;
+    height: 58px;
+    margin-bottom: 16px;
   }
-  .brand-text .b1 .hl { color: var(--brass-400); }
-  .brand-text .b2 {
-    font-size: 0.75rem;
-    color: var(--text-muted);
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
+
+  .brand-name {
+    font-size: 2rem;
+    letter-spacing: -1px;
+  }
+
+  .brand-description,
+  .brand-divider {
+    display: none;
   }
 
   .login-card {
-    background: var(--bg-raised);
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    padding: 40px;
-    width: 100%;
-    max-width: 400px;
-    box-shadow: var(--shadow);
+    padding: 38px 32px;
+  }
+}
+
+@media (max-width: 480px) {
+  .page {
+    padding: 28px 18px;
+  }
+
+  .login-layout {
+    gap: 28px;
+  }
+
+  .brand-name {
+    font-size: 1.65rem;
+  }
+
+  .login-card {
+    padding: 34px 24px;
+    border-radius: 16px;
+  }
+
+  .login-header h1 {
+    font-size: 1.95rem;
   }
 
   .login-header {
     margin-bottom: 28px;
   }
-  .login-header h1 {
-    font-family: "Fraunces", serif;
-    font-size: 1.75rem;
-    color: var(--text);
-    margin-bottom: 8px;
-  }
-  .login-header p {
-    color: var(--text-muted);
-    font-size: 0.9rem;
-  }
 
-  .form-group { margin-bottom: 18px; }
-  .form-group label {
-    display: block;
-    font-size: 0.85rem;
-    font-weight: 600;
-    color: var(--text);
-    margin-bottom: 7px;
-  }
-  .form-input {
-    width: 100%;
-    padding: 10px 14px;
-    border: 1px solid var(--border);
-    border-radius: var(--radius-sm);
-    font-size: 0.9rem;
-    background: var(--bg-raised);
-    color: var(--text);
-  }
-  .form-input:focus {
-    outline: none;
-    border-color: var(--accent);
-    box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 18%, transparent);
-  }
-  .form-input.error { border-color: #b91c1c; }
-  .field-error {
-    color: #b91c1c;
-    font-size: 0.78rem;
-    margin-top: 5px;
-  }
-
-  .btn {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 8px;
-    padding: 12px 24px;
-    border-radius: 999px;
-    font-size: 0.95rem;
-    font-weight: 600;
-    border: 1px solid transparent;
-    cursor: pointer;
-    transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
-    white-space: nowrap;
-    width: 100%;
-  }
-  .btn:hover { transform: translateY(-1px); }
-  .btn:disabled { opacity: 0.65; cursor: not-allowed; transform: none; }
-  .btn-primary {
-    background: var(--brass-500);
-    color: #1a1206;
-    box-shadow: 0 8px 20px -8px rgba(192, 138, 46, 0.6);
-  }
-  .btn-primary:hover { background: var(--brass-400); }
-  .btn-danger {
-    background: #b91c1c;
-    color: #ffffff;
-    box-shadow: 0 4px 12px -4px rgba(185, 28, 28, 0.5);
-  }
-  .btn-danger:hover {
-    background: #991b1b;
+  .card-footer {
+    font-size: .7rem;
   }
 
   .toast {
-    position: fixed;
-    bottom: 24px;
-    right: 24px;
-    padding: 12px 20px;
-    border-radius: 8px;
-    color: #ffffff;
-    font-size: 0.9rem;
-    font-weight: 500;
-    box-shadow: var(--shadow);
-    z-index: 10000;
-    animation: slideIn 0.3s ease;
-    display: none;
+    right: 20px;
+    bottom: 20px;
   }
-  .toast.show { display: block; }
-  @keyframes slideIn {
-    from { opacity: 0; transform: translateY(16px); }
-    to { opacity: 1; transform: translateY(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    transition-duration: .01ms !important;
+    scroll-behavior: auto !important;
   }
-  @keyframes spin {
-    to { transform: rotate(360deg); }
-  }
-  .btn-spinner {
-    display: inline-block;
-    width: 16px;
-    height: 16px;
-    border: 2px solid rgba(26, 26, 26, 0.25);
-    border-top-color: #1a1206;
-    border-radius: 50%;
-    animation: spin 1s linear infinite;
-    margin-left: 8px;
-    vertical-align: middle;
-  }
+}
 </style>
 </head>
 
 <body>
 
-  <div class="brand">
-    <div class="brand-mark" aria-label="Comprehensive Management Solutions logo"></div>
-    <div class="brand-text">
-      <div class="b1">Comprehensive<span class="hl"> Management</span> Solutions</div>
-      <div class="b2">Admin Sign In</div>
-    </div>
-  </div>
+<main class="page">
+  <div class="login-layout">
 
-  <div class="login-card">
-    <div class="login-header">
-      <h1>Welcome back</h1>
-      <p>Enter the admin passcode</p>
-    </div>
-
-    <form id="loginForm">
-      <div class="form-group">
-        <label for="passcode">Passcode</label>
-        <input type="password" class="form-input" id="passcode" placeholder="Enter passcode" required>
-        <div class="field-error" id="passcodeError"></div>
+    <!-- Branding -->
+    <section class="brand-panel">
+      <div class="brand-logo"
+           role="img"
+           aria-label="Comprehensive Management Solutions logo">
       </div>
 
-      <button type="submit" class="btn btn-primary" id="submitBtn">
-        <span id="btnText">Sign in</span>
-        <span id="btnSpinner" class="btn-spinner" style="display: none;"></span>
-      </button>
-    </form>
+      <div class="brand-name">
+        Comprehensive<br>
+        <span class="highlight">Management</span> Solutions
+      </div>
+
+      <p class="brand-description">
+        Welcome to your administrative workspace.
+        Sign in securely to manage your operations
+        and access your dashboard.
+      </p>
+
+      <div class="brand-divider"></div>
+    </section>
+
+    <!-- Login -->
+    <section class="login-card">
+
+      <div class="login-header">
+        <div class="login-eyebrow">Admin Portal</div>
+        <h1>Welcome back</h1>
+        <p>Enter your admin passcode to continue.</p>
+      </div>
+
+      <form id="loginForm">
+
+        <div class="form-group">
+          <label for="passcode">Admin Passcode</label>
+
+          <div class="input-wrapper">
+            <input
+              type="password"
+              class="form-input"
+              id="passcode"
+              placeholder="Enter your passcode"
+              autocomplete="current-password"
+              required
+              aria-describedby="passcodeError"
+            >
+
+            <button
+              type="button"
+              class="password-toggle"
+              id="passwordToggle"
+              aria-label="Show passcode"
+              aria-pressed="false"
+            >
+              <svg id="eyeIcon" xmlns="http://www.w3.org/2000/svg"
+                   viewBox="0 0 24 24" fill="none"
+                   stroke="currentColor" stroke-width="1.8"
+                   stroke-linecap="round" stroke-linejoin="round">
+                <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7Z"/>
+                <circle cx="12" cy="12" r="3"/>
+              </svg>
+            </button>
+          </div>
+
+          <div
+            class="field-error"
+            id="passcodeError"
+            role="alert"
+            aria-live="polite"
+          ></div>
+        </div>
+
+        <button type="submit" class="btn" id="submitBtn">
+          <span id="btnText">Sign in</span>
+          <span id="btnSpinner" class="btn-spinner" hidden></span>
+        </button>
+
+      </form>
+
+      <div class="card-footer">
+        <svg xmlns="http://www.w3.org/2000/svg"
+             viewBox="0 0 24 24" fill="none"
+             stroke="currentColor" stroke-width="1.8"
+             stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="11" width="18" height="11" rx="2"/>
+          <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+        </svg>
+        Secure Administrator Access
+      </div>
+
+    </section>
 
   </div>
+</main>
 
-  <div class="toast" id="toast"></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
 const API_BASE = '/api/auth';
@@ -256,50 +571,83 @@ const submitBtn = document.getElementById('submitBtn');
 const btnText = document.getElementById('btnText');
 const btnSpinner = document.getElementById('btnSpinner');
 const toast = document.getElementById('toast');
+const passwordToggle = document.getElementById('passwordToggle');
+
+let toastTimeout;
 
 document.addEventListener('DOMContentLoaded', () => {
-  fetch(`${API_BASE}/me`, {
-    method: 'GET',
-    credentials: 'include'
-  })
-    .then(async res => {
-      if (res.ok) {
-        window.location.href = '/admin/dashboard/';
-      }
-    })
-    .catch(() => {});
-
-  loginForm.addEventListener('submit', handleLogin);
+  checkExistingSession();
 });
 
-passcodeInput.addEventListener('input', () => clearFieldError('passcode'));
+async function checkExistingSession() {
+  try {
+    const response = await fetch(`${API_BASE}/me`, {
+      method: 'GET',
+      credentials: 'include'
+    });
+
+    if (response.ok) {
+      window.location.href = '/admin/dashboard/';
+    }
+  } catch (error) {
+    console.error('Session check failed:', error);
+  }
+}
+
+loginForm.addEventListener('submit', handleLogin);
+
+passcodeInput.addEventListener('input', () => {
+  clearFieldError();
+});
+
+passwordToggle.addEventListener('click', () => {
+  const isPassword = passcodeInput.type === 'password';
+
+  // Toggle input visibility
+  passcodeInput.type = isPassword ? 'text' : 'password';
+
+  // Update icon
+  document.getElementById('eyeIcon').innerHTML = isPassword
+    ? `
+      <path d="M3 3l18 18"/>
+      <path d="M10.6 10.6a2 2 0 0 0 2.8 2.8"/>
+      <path d="M9.9 5.2A10.8 10.8 0 0 1 12 5c6.4 0 10 7 10 7a15.5 15.5 0 0 1-3 3.8"/>
+      <path d="M6.2 6.2C3.5 8 2 12 2 12s3.6 7 10 7c1.4 0 2.7-.3 3.8-.8"/>
+    `
+    : `
+      <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7Z"/>
+      <circle cx="12" cy="12" r="3"/>
+    `;
+
+  passwordToggle.setAttribute(
+    'aria-label',
+    isPassword ? 'Hide passcode' : 'Show passcode'
+  );
+
+  passwordToggle.setAttribute('aria-pressed', String(isPassword));
+});
 
 async function handleLogin(e) {
   e.preventDefault();
 
-  clearAllFieldErrors();
+  clearFieldError();
 
-  const passcode = passcodeInput.value;
-
-  let hasErrors = false;
+  const passcode = passcodeInput.value.trim();
 
   if (!passcode) {
-    showFieldError('passcodeError', 'Passcode is required');
-    passcodeInput.classList.add('error');
-    hasErrors = true;
+    showFieldError('Passcode is required');
+    passcodeInput.focus();
+    return;
   }
 
-  if (hasErrors) return;
-
-  submitBtn.disabled = true;
-  btnText.textContent = 'Signing in...';
-  btnText.style.display = 'inline';
-  btnSpinner.style.display = 'inline-block';
+  setLoading(true);
 
   try {
     const response = await fetch(`${API_BASE}/login`, {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
+      headers: {
+        'Content-Type': 'application/json'
+      },
       credentials: 'include',
       body: JSON.stringify({ passcode })
     });
@@ -307,78 +655,63 @@ async function handleLogin(e) {
     const result = await response.json();
 
     if (!response.ok || !result.success) {
-      throw new Error(result.error?.message || 'Invalid passcode');
+      throw new Error(
+        result.error?.message || 'Invalid passcode'
+      );
     }
 
-    showToast('Signed in successfully', 'success');
+    showToast('Signed in successfully.', 'success');
 
     setTimeout(() => {
       window.location.href = '/admin/dashboard/';
-    }, 800);
-  } catch (e) {
-    console.error('Login error:', e);
-    showFieldError('passcodeError', e.message || 'Invalid passcode');
-    passcodeInput.classList.add('error');
-    showToast(e.message || 'Sign in failed', 'error');
+    }, 700);
+
+  } catch (error) {
+    console.error('Login error:', error);
+
+    const message = error.message || 'Sign in failed. Please try again.';
+
+    showFieldError(message);
+    showToast(message, 'error');
+
+    passcodeInput.focus();
+    passcodeInput.select();
+
   } finally {
-    submitBtn.disabled = false;
-    btnText.textContent = 'Sign in';
-    btnText.style.display = 'inline';
-    btnSpinner.style.display = 'none';
+    setLoading(false);
   }
 }
 
-function showFieldError(elementId, message) {
-  const el = document.getElementById(elementId);
-  if (el) el.textContent = message;
+function setLoading(loading) {
+  submitBtn.disabled = loading;
+  btnText.textContent = loading ? 'Signing in...' : 'Sign in';
+  btnSpinner.hidden = !loading;
 }
 
-function clearFieldError(inputId) {
-  const input = document.getElementById(inputId);
-  const errorMap = { passcode: 'passcodeError' };
-  const errorId = errorMap[inputId];
-  if (input) input.classList.remove('error');
-  if (errorId) {
-    const errorEl = document.getElementById(errorId);
-    if (errorEl) errorEl.textContent = '';
-  }
+function showFieldError(message) {
+  const errorElement = document.getElementById('passcodeError');
+
+  errorElement.textContent = message;
+  passcodeInput.classList.add('error');
+  passcodeInput.setAttribute('aria-invalid', 'true');
 }
 
-function clearAllFieldErrors() {
-  ['passcodeError'].forEach(id => {
-    const el = document.getElementById(id);
-    if (el) el.textContent = '';
-  });
-  const input = document.getElementById('passcode');
-  if (input) input.classList.remove('error');
+function clearFieldError() {
+  const errorElement = document.getElementById('passcodeError');
+
+  errorElement.textContent = '';
+  passcodeInput.classList.remove('error');
+  passcodeInput.removeAttribute('aria-invalid');
 }
 
-function showToast(message, type = 'info') {
-  const existing = document.querySelector('.toast');
-  if (existing) existing.remove();
+function showToast(message, type = 'success') {
+  clearTimeout(toastTimeout);
 
-  const toast = document.createElement('div');
-  toast.className = `toast toast-${type}`;
   toast.textContent = message;
-  toast.style.cssText = `
-    position: fixed;
-    bottom: 24px;
-    right: 24px;
-    padding: 12px 20px;
-    border-radius: 8px;
-    background: ${type === 'error' ? '#b91c1c' : 'var(--navy)'};
-    color: white;
-    font-size: 0.9rem;
-    font-weight: 500;
-    box-shadow: var(--shadow);
-    z-index: 10000;
-    animation: slideIn 0.3s ease;
-  `;
-  document.body.appendChild(toast);
+  toast.className = `toast ${type} show`;
 
-  setTimeout(() => {
-    toast.style.animation = 'slideOut 0.3s ease';
-    setTimeout(() => toast.remove(), 300);
+  toastTimeout = setTimeout(() => {
+    toast.classList.remove('show');
   }, 3000);
 }
 </script>
