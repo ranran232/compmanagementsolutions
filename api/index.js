@@ -4,12 +4,11 @@ import dotenv from 'dotenv';
 import cookieParser from 'cookie-parser';
 import path from 'path';
 import { fileURLToPath } from 'url';
-import connectDB from '../backend/config/database.js';
-import contactRoutes from '../backend/routes/contacts.js';
-import consultationRoutes from '../backend/routes/consultations.js';
-import authRoutes from '../backend/routes/auth.js';
-import userRoutes from '../backend/routes/users.js';
-import { authenticateToken } from '../backend/middleware/auth.js';
+import connectDB from './config/database.js';
+import contactRoutes from './routes/contacts.js';
+import consultationRoutes from './routes/consultations.js';
+import authRoutes from './routes/auth.js';
+import { requireAuth } from './middleware/auth.js';
 
 dotenv.config();
 
@@ -61,11 +60,12 @@ app.get('/api/health', (req, res) => {
   });
 });
 
-// API Routes
-app.use('/api/contacts', contactRoutes);
-app.use('/api/consultations', consultationRoutes);
+// Auth routes (no auth required)
 app.use('/api/auth', authRoutes);
-app.use('/api/users', authenticateToken, userRoutes);
+
+// CRM routes (require authentication)
+app.use('/api/contacts', requireAuth, contactRoutes);
+app.use('/api/consultations', requireAuth, consultationRoutes);
 
 // Serve static files from project root
 app.use(express.static(projectRoot));
@@ -90,9 +90,6 @@ app.get('*', (req, res, next) => {
     }
     if (req.path === '/admin/login' || req.path === '/admin/login/') {
       return res.sendFile(path.join(projectRoot, 'admin', 'login', 'index.html'));
-    }
-    if (req.path === '/admin/users' || req.path === '/admin/users/') {
-      return res.sendFile(path.join(projectRoot, 'admin', 'users', 'index.html'));
     }
     return res.sendFile(path.join(projectRoot, 'admin', 'leads', 'index.html'));
   }
@@ -134,7 +131,6 @@ if (process.env.VERCEL !== '1') {
         console.log(`Probate: http://localhost:${PORT}/probate`);
         console.log(`Admin Dashboard: http://localhost:${PORT}/admin`);
         console.log(`Admin Leads: http://localhost:${PORT}/admin/leads`);
-        console.log(`Admin Users: http://localhost:${PORT}/admin/users`);
         console.log(`Admin Login: http://localhost:${PORT}/admin/login`);
       });
     } catch (error) {
@@ -146,8 +142,11 @@ if (process.env.VERCEL !== '1') {
   startServer();
 }
 
-// Export as Vercel serverless function handler (catch-all for /api/*)
+// Export as Vercel serverless function handler
 export default (req, res) => {
-  // Vercel sets req.url to the original path for [...slug] catch-all functions
+  const originalUrl = req.headers['x-vercel-original-url'] || req.url;
+  if (originalUrl !== req.url) {
+    req.url = originalUrl;
+  }
   app(req, res);
 };

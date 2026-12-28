@@ -5,12 +5,12 @@
   "main": "api/index.js",
   "type": "module",
   "scripts": {
-    "start": "node \"api/[...slug].js\"",
-    "dev": "node --watch \"api/[...slug].js\"",
+    "start": "node api/index.js",
+    "dev": "node --watch api/index.js",
     "test": "echo \"Error: no test specified\" && exit 1"
   },
   "dependencies": {
-    "bcryptjs": "^3.0.3",
+    "bcryptjs": "^2.4.3",
     "cookie-parser": "^1.4.7",
     "cors": "^2.8.5",
     "dotenv": "^16.4.5",

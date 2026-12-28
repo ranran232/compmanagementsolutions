@@ -4,6 +4,7 @@ import Contact from '../models/Contact.js';
 
 const router = express.Router();
 
+// Validation middleware for consultation/probate leads
 const validateConsultation = [
   body('firstName')
     .trim()
@@ -76,6 +77,7 @@ const validateConsultation = [
     }),
 ];
 
+// POST /api/consultations - Submit consultation form (stored as Contact with "probate lead" tag)
 router.post('/', validateConsultation, async (req, res) => {
   try {
     const errors = validationResult(req);
@@ -156,6 +158,7 @@ router.post('/', validateConsultation, async (req, res) => {
   }
 });
 
+// GET /api/consultations - Get all probate leads (filtered by tag)
 router.get('/', async (req, res) => {
   try {
     const page = parseInt(req.query.page) || 1;
@@ -197,6 +200,7 @@ router.get('/', async (req, res) => {
   }
 });
 
+// GET /api/consultations/:id - Get single probate lead
 router.get('/:id', async (req, res) => {
   try {
     const contact = await Contact.findOne({ _id: req.params.id, tag: 'probate lead' }).lean();
@@ -227,6 +231,7 @@ router.get('/:id', async (req, res) => {
   }
 });
 
+// PATCH /api/consultations/:id - Update probate lead
 router.patch('/:id', async (req, res) => {
   try {
     const { status, notes } = req.body;

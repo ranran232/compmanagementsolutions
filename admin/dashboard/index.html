@@ -1,504 +1,620 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Leads Dashboard</title>
-
-<style>
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-}
-
-body {
-  font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  background: #f6f7fb;
-  color: #171923;
-  padding: 40px 24px;
-}
-
-.dashboard {
-  max-width: 1100px;
-  margin: auto;
-}
-
-.header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 32px;
-}
-
-.header h1 {
-  font-size: 25px;
-  font-weight: 700;
-  letter-spacing: -0.8px;
-}
-
-.header p {
-  color: #85899a;
-  font-size: 13px;
-  margin-top: 6px;
-}
-
-.period {
-  background: white;
-  border: 1px solid #e7e8ef;
-  padding: 10px 15px;
-  border-radius: 9px;
-  color: #555b6e;
-  font-size: 13px;
-}
-
-.stats {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 18px;
-  margin-bottom: 22px;
-}
-
-.stat-card, .chart-card {
-  background: white;
-  border: 1px solid #eceef3;
-  border-radius: 14px;
-  padding: 24px;
-}
-
-.stat-label {
-  font-size: 13px;
-  color: #85899a;
-  margin-bottom: 15px;
-}
-
-.stat-value {
-  font-size: 36px;
-  font-weight: 700;
-  letter-spacing: -1.5px;
-}
-
-.stat-bottom {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  margin-top: 12px;
-  font-size: 12px;
-  color: #85899a;
-}
-
-.change {
-  color: #159b68;
-  background: #e9f8f1;
-  padding: 5px 8px;
-  border-radius: 6px;
-  font-weight: 600;
-}
-
-.chart-card {
-  padding: 28px;
-}
-
-.chart-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-start;
-  margin-bottom: 35px;
-}
-
-.chart-header h2 {
-  font-size: 17px;
-  font-weight: 650;
-}
-
-.chart-header p {
-  color: #9296a5;
-  font-size: 12px;
-  margin-top: 6px;
-}
-
-.legend {
-  display: flex;
-  align-items: center;
-  gap: 7px;
-  color: #85899a;
-  font-size: 12px;
-}
-
-.legend-dot {
-  width: 9px;
-  height: 9px;
-  background: #635bdb;
-  border-radius: 3px;
-}
-
-.chart {
-  display: flex;
-  height: 260px;
-  position: relative;
-}
-
-.y-axis {
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  padding-bottom: 29px;
-  color: #a0a3af;
-  font-size: 11px;
-  width: 35px;
-}
-
-.chart-area {
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-  position: relative;
-}
-
-.grid-lines {
-  position: absolute;
-  inset: 0 0 29px 0;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  pointer-events: none;
-}
-
-.grid-line {
-  border-top: 1px dashed #eceef3;
-  width: 100%;
-}
-
-.bars {
-  flex: 1;
-  display: flex;
-  justify-content: space-around;
-  align-items: flex-end;
-  position: relative;
-  z-index: 1;
-  gap: 12px;
-  padding: 0 8px 29px;
-}
-
-.bar-group {
-  flex: 1;
-  height: 100%;
-  display: flex;
-  flex-direction: column;
-  justify-content: flex-end;
-  align-items: center;
-  position: relative;
-}
-
-.bar {
-  width: min(42px, 75%);
-  background: #deddf8;
-  border-radius: 6px 6px 2px 2px;
-  min-height: 3px;
-  transition: height .5s ease, background .2s;
-  cursor: pointer;
-  position: relative;
-}
-
-.bar:hover, .bar.active {
-  background: #635bdb;
-}
-
-.bar:hover::after {
-  content: attr(data-value) " leads";
-  position: absolute;
-  bottom: calc(100% + 9px);
-  left: 50%;
-  transform: translateX(-50%);
-  white-space: nowrap;
-  background: #202234;
-  color: white;
-  font-size: 11px;
-  padding: 7px 10px;
-  border-radius: 6px;
-}
-
-.month {
-  position: absolute;
-  top: calc(100% + 10px);
-  font-size: 11px;
-  color: #9296a5;
-  white-space: nowrap;
-}
-
-.chart-footer {
-  border-top: 1px solid #eff0f4;
-  margin-top: 20px;
-  padding-top: 18px;
-  display: flex;
-  justify-content: space-between;
-  color: #9296a5;
-  font-size: 12px;
-}
-
-.chart-footer strong {
-  color: #171923;
-}
-
-@media(max-width: 600px) {
-  body {
-    padding: 25px 14px;
-  }
-
-  .header {
-    gap: 15px;
-    align-items: flex-start;
-  }
-
-  .header h1 {
-    font-size: 21px;
-  }
-
-  .period {
-    font-size: 11px;
-  }
-
-  .stats {
-    grid-template-columns: 1fr;
-  }
-
-  .chart-card {
-    padding: 20px 14px;
-  }
-
-  .chart {
-    height: 230px;
-  }
-
-  .bars {
-    gap: 5px;
-    padding-left: 3px;
-    padding-right: 3px;
-  }
-
-  .bar {
-    width: 65%;
-  }
-
-  .month {
-    font-size: 10px;
-  }
-}
-</style>
-</head>
-
-<body>
-
-<div class="dashboard">
-
-  <div class="header">
-    <div>
-      <h1>Leads Overview</h1>
-      <p>Track your lead generation performance</p>
-    </div>
-    <div class="header-right" style="display: flex; align-items: center; gap: 12px;">
-      <div class="period">January – December 2026</div>
-      <button class="btn btn-primary btn-sm" id="logoutBtn">Log out</button>
-    </div>
-  </div>
-
-  <div class="stats">
-
-    <div class="stat-card">
-      <div class="stat-label">Total Leads</div>
-      <div class="stat-value" id="totalLeads">0</div>
-      <div class="stat-bottom">
-        <span class="change" id="yearChange">↑ 0%</span>
-        <span>compared to previous month</span>
-      </div>
-    </div>
-
-    <div class="stat-card">
-      <div class="stat-label">Monthly Average</div>
-      <div class="stat-value" id="averageLeads">0</div>
-      <div class="stat-bottom">
-        <span>Average leads generated per month</span>
-      </div>
-    </div>
-
-  </div>
-
-  <div class="chart-card">
-
-    <div class="chart-header">
-      <div>
-        <h2>Monthly Lead Generation</h2>
-        <p>Compare leads generated month over month</p>
-      </div>
-
-      <div class="legend">
-        <span class="legend-dot"></span>
-        Leads
-      </div>
-    </div>
-
-    <div class="chart">
-
-      <div class="y-axis" id="yAxis"></div>
-
-      <div class="chart-area">
-
-        <div class="grid-lines">
-          <div class="grid-line"></div>
-          <div class="grid-line"></div>
-          <div class="grid-line"></div>
-          <div class="grid-line"></div>
-          <div class="grid-line"></div>
-        </div>
-
-        <div class="bars" id="bars"></div>
-
-      </div>
-    </div>
-
-    <div class="chart-footer">
-      <span>Best performing month: <strong id="bestMonth">-</strong></span>
-      <span>Latest month: <strong id="latestMonth">-</strong></span>
-    </div>
-
-  </div>
-
-</div>
-
-<script>
-
-// MOCK DATA - Replace with actual lead counts
-const monthlyData = [
-  { month: "Jan", leads: 85 },
-  { month: "Feb", leads: 112 },
-  { month: "Mar", leads: 98 },
-  { month: "Apr", leads: 145 },
-  { month: "May", leads: 132 },
-  { month: "Jun", leads: 178 },
-  { month: "Jul", leads: 156 },
-  { month: "Aug", leads: 205 },
-  { month: "Sep", leads: 189 },
-  { month: "Oct", leads: 240 },
-  { month: "Nov", leads: 218 },
-  { month: "Dec", leads: 285 }
-];
-
-function renderDashboard() {
-
-  const total = monthlyData.reduce(
-    (sum, item) => sum + item.leads, 0
-  );
-
-  const average = Math.round(total / monthlyData.length);
-
-  document.getElementById("totalLeads").textContent =
-    total.toLocaleString();
-
-  document.getElementById("averageLeads").textContent =
-    average.toLocaleString();
-
-  const maxLeads = Math.ceil(
-    Math.max(...monthlyData.map(d => d.leads)) / 50
-  ) * 50;
-
-  // Y Axis
-  const yAxis = document.getElementById("yAxis");
-  yAxis.innerHTML = "";
-
-  for (let i = 4; i >= 0; i--) {
-    const value = Math.round(maxLeads * i / 4);
-    yAxis.innerHTML += `<span>${value}</span>`;
-  }
-
-  // Bars
-  const bars = document.getElementById("bars");
-  bars.innerHTML = "";
-
-  monthlyData.forEach((item, index) => {
-
-    const height = (item.leads / maxLeads) * 100;
-
-    const bar = document.createElement("div");
-    bar.className = "bar-group";
-
-    const barElement = document.createElement("div");
-    barElement.className =
-      "bar" + (index === monthlyData.length - 1 ? " active" : "");
-
-    barElement.style.height = height + "%";
-    barElement.dataset.value = item.leads;
-
-    const month = document.createElement("span");
-    month.className = "month";
-    month.textContent = item.month;
-
-    bar.appendChild(barElement);
-    bar.appendChild(month);
-    bars.appendChild(bar);
-
-  });
-
-  // Month over month comparison
-  const latest = monthlyData[monthlyData.length - 1];
-  const previous = monthlyData[monthlyData.length - 2];
-
-  const percentage = ((latest.leads - previous.leads) /
-    previous.leads) * 100;
-
-  const changeElement = document.getElementById("yearChange");
-
-  changeElement.textContent =
-    `${percentage >= 0 ? "↑" : "↓"} ${Math.abs(percentage).toFixed(1)}%`;
-
-  if (percentage < 0) {
-    changeElement.style.color = "#d94b4b";
-    changeElement.style.background = "#fff0f0";
-  }
-
-  // Best performing month
-  const best = monthlyData.reduce((a, b) =>
-    a.leads > b.leads ? a : b
-  );
-
-  document.getElementById("bestMonth").textContent =
-    `${best.month} (${best.leads} leads)`;
-
-  document.getElementById("latestMonth").textContent =
-    `${latest.month} (${latest.leads} leads)`;
-
-}
-
-// Auth check - redirect to login if not authenticated
-fetch('/api/auth/me', {
-  method: 'GET',
-  credentials: 'include'
-})
-  .then(async res => {
-    if (!res.ok) {
-      window.location.href = '/admin/login/';
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f7f8fa">
+  <title>Dashboard | Comprehensive Management Solutions</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --navy: #102b4e;
+      --navy-deep: #09213e;
+      --gold: #c58b25;
+      --gold-soft: #f8f0df;
+      --page: #f6f7f9;
+      --surface: #ffffff;
+      --text: #182230;
+      --muted: #687586;
+      --line: #e5e9ef;
+      --blue: #3569d4;
+      --green: #15966b;
+      --amber: #d58a22;
+      --red: #c34b4b;
+      --purple: #8063c8;
+      --shadow: 0 8px 28px rgba(16, 43, 78, .055);
+      --radius: 16px;
     }
-  })
-  .catch(() => {
-    window.location.href = '/admin/login/';
-  });
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      min-width: 320px;
+      background: var(--page);
+      color: var(--text);
+      font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    button, select { font: inherit; }
+    a { color: inherit; text-decoration: none; }
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(255,255,255,.96);
+      border-bottom: 1px solid var(--line);
+      backdrop-filter: blur(12px);
+    }
+    .nav-shell {
+      width: min(1200px, calc(100% - 48px));
+      min-height: 82px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 28px;
+    }
+    .brand { display: flex; align-items: center; gap: 13px; min-width: 0; }
+    .brand-mark {
+      width: 54px;
+      height: 48px;
+      flex: 0 0 54px;
+      background: url("https://res.cloudinary.com/l7c886x3/image/upload/v1788873968/compmanagementlogo.png") center / contain no-repeat;
+    }
+    .brand-text { min-width: 0; line-height: 1.2; }
+    .brand-name {
+      font-family: Fraunces, Georgia, serif;
+      font-size: clamp(15px, 1.5vw, 19px);
+      font-weight: 600;
+      letter-spacing: -.25px;
+      color: var(--navy-deep);
+      white-space: nowrap;
+    }
+    .brand-name .highlight { color: var(--gold); }
+    .brand-subtitle {
+      margin-top: 5px;
+      color: #8490a0;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: .13em;
+      text-transform: uppercase;
+    }
+    .nav-links { display: flex; align-items: center; gap: 34px; height: 82px; }
+    .nav-link {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      height: 100%;
+      color: #647184;
+      font-size: 13px;
+      font-weight: 600;
+      transition: color .18s ease;
+    }
+    .nav-link:hover, .nav-link.active { color: var(--gold); }
+    .nav-link.active::after {
+      content: "";
+      position: absolute;
+      right: 0;
+      bottom: 0;
+      left: 0;
+      height: 3px;
+      border-radius: 3px 3px 0 0;
+      background: var(--gold);
+    }
+    .logout-btn {
+      border: 0;
+      border-radius: 9px;
+      padding: 11px 18px;
+      background: var(--navy);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(9,33,62,.16);
+      transition: transform .18s ease, background .18s ease;
+    }
+    .logout-btn:hover { background: var(--navy-deep); transform: translateY(-1px); }
+    .logout-btn:disabled { opacity: .65; cursor: wait; transform: none; }
+    .page { width: min(1200px, calc(100% - 48px)); margin: 0 auto; padding: 42px 0 56px; }
+    .page-heading {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 20px;
+      margin-bottom: 28px;
+    }
+    .eyebrow {
+      margin-bottom: 8px;
+      color: var(--gold);
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+    }
+    h1, h2 { font-family: Fraunces, Georgia, serif; color: var(--navy-deep); }
+    h1 { font-size: clamp(27px, 3vw, 34px); line-height: 1.15; letter-spacing: -.7px; }
+    .page-description { margin-top: 8px; color: var(--muted); font-size: 13px; line-height: 1.6; }
+    .date-filter {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      padding: 10px 13px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 11px;
+      box-shadow: 0 2px 8px rgba(16,43,78,.025);
+    }
+    .date-filter label { color: var(--muted); font-size: 12px; font-weight: 600; white-space: nowrap; }
+    .date-filter select {
+      min-width: 142px;
+      border: 0;
+      outline: 0;
+      background: transparent;
+      color: var(--navy);
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .stats-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin-bottom: 22px; }
+    .stat-card {
+      position: relative;
+      min-height: 142px;
+      overflow: hidden;
+      padding: 21px 22px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+    .stat-card::before { content: ""; position: absolute; top: 0; left: 0; width: 100%; height: 3px; background: var(--card-accent, var(--gold)); }
+    .stat-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .stat-label { color: var(--muted); font-size: 11px; font-weight: 700; letter-spacing: .07em; text-transform: uppercase; }
+    .stat-icon {
+      display: grid;
+      width: 34px;
+      height: 34px;
+      place-items: center;
+      border-radius: 10px;
+      background: var(--icon-bg, #edf3ff);
+      color: var(--card-accent, var(--blue));
+      font-size: 16px;
+      font-weight: 700;
+    }
+    .stat-value { margin-top: 16px; color: var(--navy-deep); font-family: Fraunces, Georgia, serif; font-size: clamp(27px, 3vw, 34px); font-weight: 700; letter-spacing: -.8px; line-height: 1; overflow-wrap: anywhere; }
+    .stat-foot { margin-top: 9px; color: #8993a1; font-size: 11px; }
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+    .stages-panel { padding: 24px; margin-bottom: 22px; }
+    .panel-heading { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 22px; }
+    .panel-heading h2 { font-size: 19px; letter-spacing: -.2px; }
+    .panel-subtitle { margin-top: 5px; color: #8a94a2; font-size: 11px; }
+    .stage-chart-wrap { position: relative; height: 250px; padding: 8px 8px 0; }
+    .stage-chart-gridlines { position: absolute; inset: 8px 8px 34px 8px; display: flex; flex-direction: column; justify-content: space-between; pointer-events: none; }
+    .stage-gridline { width: 100%; border-top: 1px dashed #e9edf2; }
+    .stage-chart { position: relative; z-index: 1; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); align-items: end; gap: clamp(10px, 3vw, 34px); height: 100%; padding: 0 12px 0; }
+    .stage-column { display: flex; min-width: 0; height: 100%; flex-direction: column; align-items: center; justify-content: flex-end; }
+    .stage-bar-value { margin-bottom: 7px; color: var(--navy-deep); font-size: 12px; font-weight: 800; }
+    .stage-bar-track { display: flex; align-items: flex-end; justify-content: center; width: min(100%, 58px); height: 175px; }
+    .stage-bar-fill { width: 100%; min-height: 3px; border-radius: 7px 7px 2px 2px; background: var(--stage-color); transition: height .35s ease; }
+    .stage-bar-label { min-height: 34px; padding-top: 10px; color: #566477; font-size: 11px; font-weight: 600; line-height: 1.3; text-align: center; }
+    .chart-panel { padding: 24px; }
+    .chart-area { position: relative; width: 100%; height: 290px; }
+    #chartCanvas { display: block; width: 100%; height: 100%; cursor: crosshair; }
+    .chart-tooltip { position: absolute; z-index: 3; display: none; min-width: 112px; padding: 9px 11px; border: 1px solid rgba(255,255,255,.12); border-radius: 9px; background: #102b4e; color: #fff; box-shadow: 0 8px 22px rgba(9,33,62,.2); font-size: 11px; line-height: 1.45; pointer-events: none; transform: translate(-50%, calc(-100% - 12px)); white-space: nowrap; }
+    .chart-tooltip strong { display: block; font-size: 15px; }
+    .empty-state { color: var(--muted); font-size: 13px; text-align: center; }
+    .toast {
+      position: fixed;
+      right: 24px;
+      bottom: 24px;
+      z-index: 1000;
+      max-width: min(420px, calc(100vw - 32px));
+      padding: 13px 17px;
+      border-radius: 10px;
+      background: var(--navy);
+      color: #fff;
+      box-shadow: 0 10px 30px rgba(9,33,62,.2);
+      font-size: 12px;
+      font-weight: 600;
+      animation: slide-in .2s ease;
+    }
+    .toast.error { background: #a83232; }
+    @keyframes slide-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+    @media (max-width: 900px) {
+      .stats-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .stage-chart-wrap { height: 235px; }
+      .stage-chart { gap: 10px; padding: 0 2px; }
+      .stage-bar-track { height: 160px; width: min(100%, 48px); }
+      .stage-bar-label { font-size: 10px; }
+    }
+    @media (max-width: 620px) {
+      .nav-shell { width: min(100% - 32px, 1200px); min-height: 72px; gap: 12px; flex-wrap: wrap; padding: 11px 0; }
+      .brand { flex: 1 1 auto; gap: 9px; }
+      .brand-mark { width: 42px; height: 40px; flex-basis: 42px; }
+      .brand-name { white-space: normal; font-size: 14px; }
+      .brand-subtitle { font-size: 8px; }
+      .nav-links { order: 3; width: 100%; height: 38px; justify-content: center; gap: 34px; border-top: 1px solid #f0f2f5; }
+      .nav-link { font-size: 12px; }
+      .logout-btn { padding: 9px 13px; font-size: 11px; }
+      .page { width: calc(100% - 32px); padding: 29px 0 40px; }
+      .page-heading { align-items: stretch; flex-direction: column; margin-bottom: 20px; gap: 17px; }
+      .date-filter { justify-content: space-between; }
+      .date-filter select { flex: 1; text-align: right; }
+      .stats-grid { gap: 11px; margin-bottom: 16px; }
+      .stat-card { min-height: 124px; padding: 16px; border-radius: 13px; }
+      .stat-label { font-size: 9px; }
+      .stat-icon { width: 29px; height: 29px; font-size: 13px; }
+      .stat-value { margin-top: 14px; font-size: 27px; }
+      .stat-foot { font-size: 10px; }
+      .stages-panel, .chart-panel { padding: 18px 15px; margin-bottom: 16px; }
+      .panel-heading { margin-bottom: 17px; }
+      .panel-heading h2 { font-size: 17px; }
+      .stage-chart-wrap { height: 220px; padding-left: 0; padding-right: 0; }
+      .stage-chart { gap: 7px; padding: 0; }
+      .stage-bar-track { height: 145px; width: min(100%, 38px); }
+      .stage-bar-value { font-size: 11px; }
+      .stage-bar-label { font-size: 9px; overflow-wrap: anywhere; }
+      .chart-area { height: 245px; }
+    }
+    @media (max-width: 370px) {
+      .stats-grid { grid-template-columns: 1fr 1fr; }
+      .stat-card { padding: 13px; }
+      .stat-value { font-size: 24px; }
+      .stage-chart { gap: 4px; }
+      .stage-bar-track { width: min(100%, 32px); }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="nav-shell">
+      <a class="brand" href="/dashboard" aria-label="Comprehensive Management Solutions dashboard">
+        <div class="brand-mark" aria-hidden="true"></div>
+        <div class="brand-text">
+          <div class="brand-name">Comprehensive <span class="highlight">Management</span> Solutions</div>
+          <div class="brand-subtitle">Admin · Dashboard</div>
+        </div>
+      </a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a class="nav-link active" href="/dashboard" aria-current="page">Dashboard</a>
+        <a class="nav-link" href="/admin/leads/">Leads</a>
+      </nav>
+      <button class="logout-btn" id="logoutBtn" type="button">Log out</button>
+    </div>
+  </header>
 
-document.getElementById('logoutBtn').addEventListener('click', async () => {
-  try {
-    await fetch('/api/auth/logout', {
-      method: 'POST',
-      credentials: 'include'
+  <main class="page">
+    <section class="page-heading" aria-label="Dashboard heading and date filter">
+      <div>
+        <div class="eyebrow">Overview</div>
+        <h1>Leads Overview</h1>
+        <p class="page-description">Track your lead activity, pipeline progress, and performance.</p>
+      </div>
+      <div class="date-filter">
+        <label for="dateFilter">Date range</label>
+        <select id="dateFilter">
+          <option value="7">Last 7 days</option>
+          <option value="30" selected>Last 30 days</option>
+          <option value="90">Last 90 days</option>
+          <option value="all">All time</option>
+        </select>
+      </div>
+    </section>
+
+    <section class="stats-grid" aria-label="Lead summary">
+      <article class="stat-card" style="--card-accent:#3569d4;--icon-bg:#edf3ff">
+        <div class="stat-top"><div class="stat-label">Total leads</div><div class="stat-icon" aria-hidden="true">↗</div></div>
+        <div class="stat-value" id="statTotal">0</div><div class="stat-foot">Leads in selected period</div>
+      </article>
+      <article class="stat-card" style="--card-accent:#bd8a31;--icon-bg:#fbf4e8">
+        <div class="stat-top"><div class="stat-label">Total value</div><div class="stat-icon" aria-hidden="true">$</div></div>
+        <div class="stat-value" id="statTotalValue">$0</div><div class="stat-foot">Combined lead value</div>
+      </article>
+      <article class="stat-card" style="--card-accent:#15966b;--icon-bg:#eaf7f1">
+        <div class="stat-top"><div class="stat-label">Active</div><div class="stat-icon" aria-hidden="true">◎</div></div>
+        <div class="stat-value" id="statActive">0</div><div class="stat-foot">Open opportunities</div>
+      </article>
+      <article class="stat-card" style="--card-accent:#8063c8;--icon-bg:#f2effa">
+        <div class="stat-top"><div class="stat-label">Closed / won</div><div class="stat-icon" aria-hidden="true">✓</div></div>
+        <div class="stat-value" id="statWon">0</div><div class="stat-foot">Successfully closed leads</div>
+      </article>
+    </section>
+
+    <section class="panel stages-panel">
+      <div class="panel-heading">
+        <div><h2>Leads by Stage</h2><p class="panel-subtitle">How leads are distributed across your pipeline</p></div>
+      </div>
+      <div class="stage-chart-wrap">
+        <div class="stage-chart-gridlines" id="stageGridlines" aria-hidden="true"></div>
+        <div class="stage-chart" id="stagesChart" role="img" aria-label="Bar chart showing lead counts by pipeline stage"></div>
+      </div>
+    </section>
+
+    <section class="panel chart-panel">
+      <div class="panel-heading">
+        <div><h2>Leads Over Time</h2><p class="panel-subtitle">New leads created during the selected period</p></div>
+      </div>
+      <div class="chart-area" id="timeChartArea">
+        <canvas id="chartCanvas" role="img" aria-label="Line chart showing leads over time. Hover over a point to see its lead count."></canvas>
+        <div class="chart-tooltip" id="chartTooltip" role="status" aria-live="polite"></div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const API_BASE = '/api/contacts';
+    let allLeads = [];
+    let toastTimer;
+
+    async function loadDashboard() {
+      try {
+        const res = await fetch(`${API_BASE}?limit=500`, { credentials: 'include' });
+        if (res.status === 401) {
+          window.location.href = '/admin/login/';
+          return;
+        }
+        if (!res.ok) throw new Error(`Request failed (${res.status})`);
+        const result = await res.json();
+        if (!result.success) throw new Error('Failed to fetch leads');
+        allLeads = Array.isArray(result.data) ? result.data : [];
+        applyFilters();
+      } catch (error) {
+        console.error('Load error:', error);
+        showToast('Unable to load dashboard data. Please refresh and try again.', 'error');
+      }
+    }
+
+    function getFilteredLeads() {
+      const days = document.getElementById('dateFilter').value;
+      if (days === 'all') return allLeads;
+      const cutoff = new Date(Date.now() - Number(days) * 24 * 60 * 60 * 1000);
+      return allLeads.filter(lead => {
+        const date = new Date(lead.createdAt || lead.updatedAt);
+        return !Number.isNaN(date.getTime()) && date >= cutoff;
+      });
+    }
+
+    function applyFilters() {
+      const filtered = getFilteredLeads();
+      renderStats(filtered);
+      renderStages(filtered);
+      renderChart(filtered);
+    }
+
+    function renderStats(leads) {
+      const total = leads.length;
+      const totalValue = leads.reduce((sum, lead) => sum + (Number(lead.value) || 0), 0);
+      const active = leads.filter(lead => lead.stage !== 'won' && lead.stage !== 'lost').length;
+      const won = leads.filter(lead => lead.stage === 'won').length;
+      document.getElementById('statTotal').textContent = total.toLocaleString();
+      document.getElementById('statTotalValue').textContent = '$' + totalValue.toLocaleString(undefined, { maximumFractionDigits: 2 });
+      document.getElementById('statActive').textContent = active.toLocaleString();
+      document.getElementById('statWon').textContent = won.toLocaleString();
+    }
+
+    function renderStages(leads) {
+      const stages = [
+        { id: 'new', name: 'New Lead', color: '#3569d4' },
+        { id: 'contacted', name: 'Contacted', color: '#15966b' },
+        { id: 'booked', name: 'Booked', color: '#d58a22' },
+        { id: 'won', name: 'Closed / Won', color: '#c34b4b' },
+        { id: 'lost', name: 'Not Interested', color: '#8063c8' }
+      ];
+      const counts = Object.fromEntries(stages.map(stage => [stage.id, 0]));
+      leads.forEach(lead => {
+        if (Object.prototype.hasOwnProperty.call(counts, lead.stage)) counts[lead.stage]++;
+      });
+
+      const maxCount = Math.max(...Object.values(counts), 1);
+      const grid = document.getElementById('stagesChart');
+      const gridlines = document.getElementById('stageGridlines');
+      grid.innerHTML = '';
+      gridlines.innerHTML = '';
+      for (let i = 0; i < 5; i++) {
+        const line = document.createElement('div');
+        line.className = 'stage-gridline';
+        gridlines.appendChild(line);
+      }
+
+      stages.forEach(stage => {
+        const count = counts[stage.id] || 0;
+        const column = document.createElement('div');
+        column.className = 'stage-column';
+        column.innerHTML = `
+          <div class="stage-bar-value">${count.toLocaleString()}</div>
+          <div class="stage-bar-track">
+            <div class="stage-bar-fill" style="--stage-color:${stage.color};height:${count ? Math.max(3, (count / maxCount) * 100) : 0}%"></div>
+          </div>
+          <div class="stage-bar-label">${escapeHtml(stage.name)}</div>
+        `;
+        grid.appendChild(column);
+      });
+    }
+
+    let chartPoints = [];
+    let chartPlot = null;
+
+    function renderChart(leads) {
+      const canvas = document.getElementById('chartCanvas');
+      const ctx = canvas.getContext('2d');
+      const rect = canvas.getBoundingClientRect();
+      if (!rect.width || !rect.height) return;
+      const dpr = Math.max(1, window.devicePixelRatio || 1);
+      canvas.width = Math.round(rect.width * dpr);
+      canvas.height = Math.round(rect.height * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      const width = rect.width;
+      const height = rect.height;
+      ctx.clearRect(0, 0, width, height);
+
+      const daily = {};
+      leads.forEach(lead => {
+        const date = new Date(lead.createdAt || lead.updatedAt);
+        if (Number.isNaN(date.getTime())) return;
+        const key = `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}`;
+        daily[key] = (daily[key] || 0) + 1;
+      });
+      const dates = Object.keys(daily).sort();
+      if (!dates.length) {
+        ctx.fillStyle = '#8993a1';
+        ctx.font = '12px Inter, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText('No lead activity in this date range', width / 2, height / 2);
+        return;
+      }
+
+      const values = dates.map(date => daily[date]);
+      const maxVal = Math.max(...values, 1);
+      const pad = { top: 18, right: 24, bottom: 38, left: 38 };
+      const plotW = Math.max(1, width - pad.left - pad.right);
+      const plotH = Math.max(1, height - pad.top - pad.bottom);
+      const xAt = index => dates.length === 1 ? pad.left + plotW / 2 : pad.left + (index / (dates.length - 1)) * plotW;
+      const yAt = value => pad.top + plotH - (value / maxVal) * plotH;
+      chartPoints = dates.map((date, index) => ({ date, count: daily[date], x: xAt(index), y: yAt(daily[date]) }));
+      chartPlot = { width, height, pad, plotW, plotH }; 
+      document.getElementById('chartTooltip').style.display = 'none';
+
+      ctx.font = '10px Inter, sans-serif';
+      ctx.textAlign = 'right';
+      ctx.textBaseline = 'middle';
+      for (let i = 0; i <= 4; i++) {
+        const y = pad.top + (plotH * i / 4);
+        const value = Math.ceil(maxVal * (4 - i) / 4);
+        ctx.strokeStyle = '#edf0f4';
+        ctx.lineWidth = 1;
+        ctx.beginPath(); ctx.moveTo(pad.left, y); ctx.lineTo(width - pad.right, y); ctx.stroke();
+        ctx.fillStyle = '#8792a1';
+        ctx.fillText(String(value), pad.left - 10, y);
+      }
+
+      // Soft area under the trend line.
+      ctx.beginPath();
+      dates.forEach((date, index) => {
+        const x = xAt(index), y = yAt(daily[date]);
+        if (index === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+      });
+      ctx.lineTo(xAt(dates.length - 1), pad.top + plotH);
+      ctx.lineTo(xAt(0), pad.top + plotH);
+      ctx.closePath();
+      const fill = ctx.createLinearGradient(0, pad.top, 0, pad.top + plotH);
+      fill.addColorStop(0, 'rgba(53,105,212,.16)');
+      fill.addColorStop(1, 'rgba(53,105,212,0)');
+      ctx.fillStyle = fill;
+      ctx.fill();
+
+      ctx.beginPath();
+      dates.forEach((date, index) => {
+        const x = xAt(index), y = yAt(daily[date]);
+        if (index === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+      });
+      ctx.strokeStyle = '#3569d4';
+      ctx.lineWidth = 2.5;
+      ctx.lineJoin = 'round';
+      ctx.lineCap = 'round';
+      ctx.stroke();
+
+      dates.forEach((date, index) => {
+        const x = xAt(index), y = yAt(daily[date]);
+        ctx.beginPath(); ctx.arc(x, y, 4, 0, Math.PI * 2);
+        ctx.fillStyle = '#fff'; ctx.fill();
+        ctx.lineWidth = 2.5; ctx.strokeStyle = '#3569d4'; ctx.stroke();
+      });
+
+      // Keep date labels readable when there are many data points.
+      const labelStep = Math.max(1, Math.ceil(dates.length / 7));
+      ctx.fillStyle = '#8792a1';
+      ctx.font = '10px Inter, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'top';
+      dates.forEach((date, index) => {
+        if (index % labelStep !== 0 && index !== dates.length - 1) return;
+        const label = new Date(`${date}T12:00:00`).toLocaleDateString(undefined, { month: 'short', day: 'numeric' });
+        ctx.fillText(label, xAt(index), pad.top + plotH + 13);
+      });
+    }
+
+
+    function handleChartPointer(event) {
+      if (!chartPoints.length || !chartPlot) return;
+      const canvas = document.getElementById('chartCanvas');
+      const tooltip = document.getElementById('chartTooltip');
+      const rect = canvas.getBoundingClientRect();
+      const x = event.clientX - rect.left;
+      const y = event.clientY - rect.top;
+      let nearest = null;
+      let nearestDistance = Infinity;
+
+      chartPoints.forEach(point => {
+        const distance = Math.hypot(point.x - x, point.y - y);
+        if (distance < nearestDistance) {
+          nearestDistance = distance;
+          nearest = point;
+        }
+      });
+
+      if (!nearest || nearestDistance > 22) {
+        tooltip.style.display = 'none';
+        return;
+      }
+
+      const dateLabel = new Date(`${nearest.date}T12:00:00`).toLocaleDateString(undefined, {
+        month: 'short', day: 'numeric', year: 'numeric'
+      });
+      tooltip.innerHTML = `${escapeHtml(dateLabel)}<strong>${nearest.count.toLocaleString()} ${nearest.count === 1 ? 'lead' : 'leads'}</strong>`;
+      tooltip.style.left = `${Math.max(58, Math.min(rect.width - 58, nearest.x))}px`;
+      tooltip.style.top = `${Math.max(8, nearest.y)}px`;
+      tooltip.style.display = 'block';
+    }
+
+    function hideChartTooltip() {
+      document.getElementById('chartTooltip').style.display = 'none';
+    }
+
+    function escapeHtml(value) {
+      const div = document.createElement('div');
+      div.textContent = value == null ? '' : String(value);
+      return div.innerHTML;
+    }
+
+    function showToast(message, type = 'info') {
+      document.querySelector('.toast')?.remove();
+      clearTimeout(toastTimer);
+      const toast = document.createElement('div');
+      toast.className = `toast${type === 'error' ? ' error' : ''}`;
+      toast.setAttribute('role', 'status');
+      toast.textContent = message;
+      document.body.appendChild(toast);
+      toastTimer = setTimeout(() => toast.remove(), 3500);
+    }
+
+    async function handleLogout() {
+      const button = document.getElementById('logoutBtn');
+      button.disabled = true;
+      button.textContent = 'Logging out…';
+      try {
+        await fetch('/api/auth/logout', { method: 'POST', credentials: 'include' });
+      } catch (error) {
+        console.error('Logout error:', error);
+      } finally {
+        window.location.href = '/admin/login/';
+      }
+    }
+
+    document.getElementById('logoutBtn').addEventListener('click', handleLogout);
+    document.getElementById('dateFilter').addEventListener('change', applyFilters);
+    document.getElementById('chartCanvas').addEventListener('pointermove', handleChartPointer);
+    document.getElementById('chartCanvas').addEventListener('pointerleave', hideChartTooltip);
+    let resizeFrame;
+    window.addEventListener('resize', () => {
+      cancelAnimationFrame(resizeFrame);
+      resizeFrame = requestAnimationFrame(() => renderChart(getFilteredLeads()));
     });
-  } catch (e) {
-    console.error('Logout error:', e);
-  } finally {
-    window.location.href = '/admin/login/';
-  }
-});
-
-renderDashboard();
-
-</script>
-
+    loadDashboard();
+  </script>
 </body>
 </html>

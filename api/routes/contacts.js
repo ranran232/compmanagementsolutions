@@ -228,7 +228,16 @@ router.post('/admin', validateAdminLead, async (req, res) => {
       });
     }
 
-    const { name, email, phone, company, value, source, tags, notes } = req.body;
+    const {
+      name,
+      email,
+      phone,
+      company,
+      value,
+      source,
+      tags,
+      notes
+    } = req.body;
 
     const nameParts = name.trim().split(' ');
     const firstName = nameParts[0] || '';
